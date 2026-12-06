@@ -5,6 +5,7 @@ Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the 
 ## Layout
 - `docs/protocol.md` – state of knowledge (with Mermaid), levels measured/plausible/open. Keep it up to date.
 - `docs/panel_reference.png` – panel keys and LCD symbols (from sundance-capture-cockpit).
+- `docs/wiring.md` – tapping J7 (2×5 ribbon to the controller), J7 voltages incl. 12 V pins; source: ccutrer/balboa_worldwide_app#97.
 - `docs/client.md` – client documentation.
 - `docs/profile_2026-12-06.json` – backup of the learned keys/symbols.
 - `docs/sunsmart_app.md` – analysis of the SunSmart Android app (third-party source). Two cables leave the panel: ribbon to the spa controller (= our 96-bit bus, all keys except light) and mini-DIN to the LED controller "DCU" (light). The SunSmart box sits between both cables, so also on our bus.

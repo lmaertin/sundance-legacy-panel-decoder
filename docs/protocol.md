@@ -49,6 +49,8 @@ flowchart LR
     Panel -- "KEYS D4, keys" --> Ctrl
 ```
 
+How to connect the analyzer to the J7 ribbon cable: see [wiring.md](wiring.md).
+
 The arrow directions are plausible, not measured. Only the fact that D4 and D5 look different is measured.
 
 ### 2.2 One frame: 96 clocks
