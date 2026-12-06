@@ -1,0 +1,46 @@
+# Connecting to the spa controller cable (J7)
+
+Reference: discussion in [ccutrer/balboa_worldwide_app#97 "Support for Sundance 880 2012"](https://github.com/ccutrer/balboa_worldwide_app/issues/97). The statements below are taken from that issue (contributors suaveolent, pete-jorgensen, lmaertin) unless marked otherwise. Level: **third-party source / single measurements**, not re-measured for this document.
+
+## Hardware
+
+- Panel: Sundance Spas control panel LCD, P/N **6600-882** (880 series, 2 pumps, 2012 model).
+- The panel plugs into connector **J7** on the spa controller board with a **2×5 (10-pin) ribbon cable**. This is the 96-bit bus described in [protocol.md](protocol.md).
+- The second cable from the panel, a **mini-DIN**, goes to the LED controller (DCU, Rosstech DCU706B). It carries only the light commands. The SunSmart installation guide (6530-516 Rev A) also shows J7 as the connection to the spa controller and the mini-DIN as the LED link.
+- This is **not** RS-485: there is no `7E … 7E` UART framing, but a clocked, latch-delimited shift-register bus. An RS-485/RS-422 adapter only shows noise; a logic analyzer is needed (see the comparison with the Sundance 780 in the issue).
+
+## Tapping the cable
+
+Setup used for the recordings in this repository (lmaertin, in the issue):
+
+- A **2×5 ribbon extension cable with a third connector** crimped onto it: controller J7 ↔ panel stays connected, and the third connector goes to the logic analyzer.
+- The logic analyzer has the same 2×5 connector, so the cable plugs into it **1:1**. The analyzer channel numbers D0–D7 therefore follow the J7 pin order directly.
+- Orientation: the side of the socket with the **gap** is on the same side as the **nose** (key) of the original display connector.
+
+With this cable, the signals in this repository appear on CLK = D7, STB = D6, DATA = D5, KEYS = D4 (measured, see [protocol.md](protocol.md)). D0–D3 are not used by the decoder.
+
+## Voltages on J7
+
+Measured by suaveolent on a 2012 Sundance 880 (multimeter, DC, pin labels as in the issue):
+
+| | | | | |
+|---|---|---|---|---|
+| **label** | D6 | D4 | D2 | D0 |
+| GND | 4.95 V | 4.95 V | **12.23 V** | **12.23 V** |
+| GND | 0.05 V | 2.74 V | 4.97 V | 4.98 V |
+| **label** | D7 | D5 | D3 | D1 |
+
+> [!WARNING]
+> Two J7 pins carry **about 12 V**. Most cheap logic analyzers (e.g. Saleae Logic clones) tolerate only about 5 V on their inputs. suaveolent explicitly warns against connecting the analyzer directly to these pins.
+>
+> It is not confirmed that the pin labels in this table match the channel numbers of the 1:1 analyzer cable described above. Static voltages measured with a multimeter (e.g. 0.05 V on the pin labeled D7) also do not fit a clock that idles high on D7 directly. So measure J7 yourself, identify the 12 V pins and leave them out of your adapter (cut those wires on the analyzer side or use individual probe wires), or put a level shifter or voltage divider in between. Connect analyzer GND to a GND pin of J7.
+
+## Sample rate
+
+At 1 MHz the captures are undersampled (fragmented frames). Use at least **8 MHz**; 24 MHz is even more stable.
+
+## Related
+
+- Sundance 780 / 680 boards use a real RS-485 bus (115200 8N1, `7E` framing): [HyperActiveJ/sundance780-jacuzzi-balboa-rs485-tcp](https://github.com/HyperActiveJ/sundance780-jacuzzi-balboa-rs485-tcp), [pete-jorgensen/SundanceHotTub2MQTT](https://github.com/pete-jorgensen/SundanceHotTub2MQTT). Not applicable to the 880 J7 bus.
+- The DCU706B also sends the water temperature on 433 MHz; a decoder exists in rtl_433 ([merbanan/rtl_433#2612](https://github.com/merbanan/rtl_433/issues/2612)).
+- For a permanent installation, a Raspberry Pi Zero W with the logic analyzer can sit in the controller box: [lmaertin/sundance-capture-cockpit](https://github.com/lmaertin/sundance-capture-cockpit).

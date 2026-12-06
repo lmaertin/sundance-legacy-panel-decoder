@@ -18,6 +18,7 @@ Details: [docs/protocol.md](docs/protocol.md).
 | Path | Content |
 |---|---|
 | `docs/protocol.md` | protocol description with diagrams and confidence levels |
+| `docs/wiring.md` | how to tap the J7 ribbon cable to the spa controller, J7 voltages (12 V pins!) |
 | `docs/client.md` | documentation of the interactive client |
 | `docs/sunsmart_app.md` | analysis of the SunSmart Android app (Wi-Fi module): command set, status fields, error codes, wiring |
 | `docs/panel_reference.png` | panel keys and LCD symbols |
@@ -32,7 +33,7 @@ Details: [docs/protocol.md](docs/protocol.md).
 
 Requirements: Python 3.9+, `numpy`; for live capture or the decoder `sigrok-cli` (tested with 0.7.2) and a logic analyzer (tested: Saleae Logic clone with the fx2lafw driver, 8 MHz).
 
-Wiring used here: CLK = D7, STB = D6, DATA = D5, KEYS = D4.
+Wiring used here: CLK = D7, STB = D6, DATA = D5, KEYS = D4, tapped with a 2×5 ribbon cable at connector J7 of the controller board. **J7 also carries 12 V on two pins** – read [docs/wiring.md](docs/wiring.md) before connecting an analyzer.
 
 Decode a recording with sigrok-cli without installing the decoder:
 
