@@ -1,8 +1,11 @@
-# sundance-legacy-panel-decoder
+# Sundance Legacy Panel Bus Decoder
 
-Reverse engineering of the old (pre-RS485) 96-bit bus between the spa controller and the control panel of a **Sundance 880 series** spa (built 2014). Passive listening only: nothing in this repository sends anything to the spa.
+Reverse engineering of the old (pre-RS485) 96-bit bus between the spa controller and the control panel of a **Sundance 880 series** spa (built 2014). Passive listening only: nothing in this repository sends anything to the spa - yet!
 
 Not affiliated with or endorsed by Sundance Spas. Everything here comes from logic analyzer recordings of one panel; see the confidence levels (measured / plausible / open) in the docs.
+
+## Reference to newer RS-485 systems
+This project investigates the Sundance 880 legacy panel interface found on pre-2016 systems, including the Sundance 880, build before 2016. For the newer Balboa protocol, see the [Balboa protocol documentation](https://github.com/ccutrer/balboa_worldwide_app/blob/main/doc/protocol.md). For older GL/EL systems, see [balboa_GL_ML_spa_control](https://github.com/netmindz/balboa_GL_ML_spa_control), which documents a separate legacy controller family.
 
 ## What is known
 
