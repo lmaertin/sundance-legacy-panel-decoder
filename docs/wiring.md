@@ -19,7 +19,18 @@ Setup used for the recordings in this repository (lmaertin, in the issue):
 
 With this cable, the signals in this repository appear on CLK = D7, STB = D6, DATA = D5, KEYS = D4 (measured, see [protocol.md](protocol.md)). D0–D3 are not used by the decoder.
 
-## Voltages on J7
+## Measured pinout (this repository, 2026-12-12)
+
+Measured on our 2014 spa with Dupont wires on the tap and a multimeter against pin 10; details and method in [reproducing_measurements.md](reproducing_measurements.md):
+
+| J7 pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| signal | 5 V | **12 V** | 5 V | **12 V** | KEYS | DATA | STB | CLK | GND | GND |
+| voltage | 4.95 V | 12.19 V | 4.94 V | 12.20 V | 2.6–2.7 V | 4.52 V | ≈0 V | 4.89 V | – | – |
+
+With a 1:1 cable, the 12 V pins 2 and 4 land on analyzer inputs CH2/CH4 (D1/D3) – **do not plug the analyzer 1:1**; use single wires on pins 5–8 and 10. The third-party table below fits this pinout if its two rows are swapped relative to our pin counting.
+
+## Voltages on J7 (third-party measurement)
 
 Measured by suaveolent on a 2012 Sundance 880 (multimeter, DC, pin labels as in the issue):
 

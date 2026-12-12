@@ -1,29 +1,25 @@
-# sundance_panel – sigrok decoder
+# sundance_panel – sigrok protocol decoder
 
-Reverse engineered. Tested with sigrok-cli 0.7.2 against all recordings and live; not yet tested in PulseView.
+Decodes the 96-bit bus between a pre-2016 Sundance 880 spa controller and its control panel (reverse engineered; tested with sigrok-cli 0.7.2, PulseView untested). Protocol: [../../docs/protocol.md](../../docs/protocol.md).
 
-Without installing: `SIGROKDECODE_DIR=<repo>/decoder sigrok-cli ...` (the recording .zip files can be passed directly with `-i`).
+Without installation:
 
-To install: copy the `sundance_panel/` folder to
-`~/.local/share/libsigrokdecode/decoders/` and restart PulseView/sigrok-cli.
+    SIGROKDECODE_DIR=<repo>/decoder sigrok-cli -i capture.sr \
+      -P sundance_panel:clk=D7:strobe=D6:data=D5:keys=D4 -A sundance_panel=text:key
 
-Channels (example wiring): CLK=D7, STB=D6, DATA=D5, KEYS=D4.
-Sample rate at least 8 MHz (the decoder warns below that).
+Capture `.zip` files from `recordings/` can be used directly with `-i`.
 
-    sigrok-cli -i recording.sr -P sundance_panel:clk=D7:strobe=D6:data=D5:keys=D4 -A sundance_panel=text:key
+Installation: copy the folder `sundance_panel/` to `~/.local/share/libsigrokdecode/decoders/` and restart PulseView/sigrok-cli.
 
-Live (example fx2lafw):
+Channels: CLK, STB, DATA, KEYS (default wiring D7, D6, D5, D4). Sample at 8 MHz or more (the decoder warns below that).
+
+Live (fx2lafw):
 
     sigrok-cli -d fx2lafw --config samplerate=8m --continuous \
       -P sundance_panel:clk=D7:strobe=D6:data=D5:keys=D4 -A sundance_panel=text:key
 
-Options: `show` = text_change (default) | any_change | every_frame,
-`rotation` = auto | normal | rotated, `bits` = yes | no.
+Options: `show` = text_change (default) | any_change | every_frame; `rotation` = auto | normal | rotated; `bits` = yes | no.
 
-Annotations: key, text, bytes, state, bit, warn. Stacking: OUTPUT_PYTHON
-emits ['frame', {keys, bytes, text, inverted, rotated}] per frame.
+Annotations: key, text, bytes, state, bit, warn. Stacking: OUTPUT_PYTHON delivers per frame `['frame', {keys, bytes, text, inverted, rotated}]`.
 
-Known: 7-segment digits in bytes 6..9 (byte 9 leftmost, active low, bit 7 = dp),
-frames alternately inverted, invert key = digit order reversed and glyphs
-rotated by 180°, clock mode shown as `HH:MM`. Key positions and the learned
-symbol bits are in `docs/protocol.md`; the decoder reports key positions only.
+Known limitation: the decimal point is missing in about 20 % of frames on the bus; the decoder prints the text of each frame as is, so with `show=text_change` a temperature may briefly appear without its dot (e.g. `315C`). Symbol bits (bytes 0–5) are not named by the decoder; use `tools/sundance_client.py` with the profile for that.

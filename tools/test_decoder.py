@@ -5,7 +5,7 @@ Usage: test_decoder.py capture.sr [--clk D7 --strobe D6 --data D5 --keys D4]
                                   [--options bits=yes,show=every_frame]
 This only checks the decoder logic; it is NOT a replacement for testing in
 PulseView / sigrok-cli."""
-import argparse, configparser, re, sys, types, zipfile
+import argparse, configparser, os, re, sys, types, zipfile
 import numpy as np
 
 # ---- minimal fake sigrokdecode -------------------------------------------
@@ -27,7 +27,7 @@ def load(path):
     return np.frombuffer(b''.join(z.read(n) for n in names), np.uint8), rate
 
 def run(path, pinmap, options=None, max_samples=None):
-    sys.path.insert(0, __file__.rsplit('/', 1)[0] or '.')
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'decoder'))
     from sundance_panel.pd import Decoder
     s, rate = load(path)
     if max_samples: s = s[:max_samples]
