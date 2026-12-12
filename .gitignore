@@ -1,4 +1,16 @@
-.DS_Store
+.venv/
 __pycache__/
 *.pyc
-.venv/
+.DS_Store
+# raw multi-GB captures and local-only material (third-party manuals etc.)
+captures/
+local/
+docs/fremd/
+*.pdf
+sundance_profile.json.bak
+hardware/kicad/*.kicad_prl
+hardware/kicad/*-backups/
+
+# hardware design: not published yet
+hardware/
+docs/hardware_controller.md
