@@ -39,6 +39,10 @@ Quick facts:
 | [decoder/sundance_panel/README.md](decoder/sundance_panel/README.md) | sigrok / PulseView protocol decoder |
 | [legacy/README.md](legacy/README.md) | superseded early exploration |
 
+## Firmware (Pico 2 W bridge)
+
+`firmware/` holds the firmware for a Raspberry Pi Pico 2 W that listens on the bus and presses panel keys: Home Assistant via MQTT discovery (thermostat, heat mode, jets, blower, keys), web admin panel, spa clock and date setting (manual or NTP, automatic sync off by default), settings backup/restore, OTA updates. Build, settings and changelog: [firmware/README.md](firmware/README.md). The adapter hardware is not published yet.
+
 ## Quick start
 
 ```bash
