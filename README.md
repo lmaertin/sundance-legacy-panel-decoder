@@ -81,25 +81,47 @@ A Raspberry Pi Pico 2 W on an adapter board between the spa controller and the p
 | [docs/sunsmart_app.md](docs/sunsmart_app.md) | what the SunSmart Wi-Fi app reveals (third-party source) |
 | [decoder/sundance_panel/README.md](decoder/sundance_panel/README.md) | sigrok / PulseView protocol decoder |
 
-## Quick start (logic analyzer)
+## First steps with a logic analyzer
+
+You do not need the bridge to look at your own spa's bus. A cheap 8-channel USB logic analyzer (Saleae clone, sigrok driver `fx2lafw`) and [sigrok-cli](https://sigrok.org/wiki/Sigrok-cli) are enough. Nothing is sent to the spa; the analyzer only listens.
+
+**1. Connect** (spa off at the breaker). Tap the 2×5 ribbon cable between controller (J7) and panel, e.g. with a 2×5 IDC splitter or a third connector crimped onto an extension cable. Connect single Dupont wires:
+
+| Ribbon pin | Signal | Analyzer | sigrok |
+|---|---|---|---|
+| 10 | GND | GND | – |
+| 5 | KEYS | CH5 | D4 |
+| 6 | DATA | CH6 | D5 |
+| 7 | STB | CH7 | D6 |
+| 8 | CLK | CH8 | D7 |
+
+> [!WARNING]
+> Pins 2 and 4 carry **12 V**, pins 1 and 3 carry 5 V. Leave pins 1–4 and 9 unconnected and never plug an analyzer 1:1 onto the spa cable – most cheap analyzers tolerate only about 5 V. The bridge's ANALYZER header (J3) is the exception: it carries only the bus signals and GND, so a 1:1 ribbon cable is fine there.
+
+Pin 1 is marked with a triangle on the connector (usually the red wire). More detail and troubleshooting: [docs/reproducing_measurements.md](docs/reproducing_measurements.md) section 2.
+
+**2. Check the analyzer:** spa on, analyzer on USB, `sigrok-cli --scan` should list `fx2lafw`.
+
+**3. Decode.** Both decoders in this repository work live and with the captures in `recordings/`:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# sigrok protocol decoder (decoder/sundance_panel, no installation needed):
+# prints display text and key presses
+SIGROKDECODE_DIR=$PWD/decoder sigrok-cli -d fx2lafw --config samplerate=8m --continuous \
+  -P sundance_panel:clk=D7:strobe=D6:data=D5:keys=D4 -A sundance_panel=text:key
 
-# replay a capture from this repository
-.venv/bin/python tools/sundance_client.py --file recordings/12-00_8-00.zip
-#   sundance> watch       (display changes and key presses)
-#   sundance> status
-
-# decode with sigrok-cli
+# the same with a capture from this repository
 SIGROKDECODE_DIR=$PWD/decoder sigrok-cli -i recordings/12-00_8-00.zip \
   -P sundance_panel:clk=D7:strobe=D6:data=D5:keys=D4 -A sundance_panel=text:key
 
-# live, with a logic analyzer wired as in docs/reproducing_measurements.md
-.venv/bin/python tools/sundance_client.py --live
+# interactive client (also names the LCD symbols and can learn new keys/symbols)
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python tools/sundance_client.py --live          # or --file recordings/12-00_8-00.zip
+#   sundance> watch       (display changes and key presses)
+#   sundance> status
 ```
 
-Type `guide` in the client for a walkthrough, `wizard` for the guided learning program.
+Sample at 8 MHz or more (the bus clock is 1 MHz). The sigrok decoder can also be loaded into PulseView (not tested there yet; [decoder/sundance_panel/README.md](decoder/sundance_panel/README.md)). In the client, type `guide` for a walkthrough and `wizard` for the guided learning program.
 
 ## Repository layout
 
