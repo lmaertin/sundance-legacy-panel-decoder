@@ -2,7 +2,7 @@
 
 Reverse engineering of the control-panel bus of legacy Sundance spas (880 series, before the [RS485 panels](https://github.com/ccutrer/balboa_worldwide_app/blob/main/doc/protocol.md) of about 2016), plus a small bridge that connects such a spa to Home Assistant. A Raspberry Pi Pico 2 W on an adapter board reads the panel's display and keys from the bus and can press panel keys. It reports to Home Assistant via MQTT and has its own web interface.
 
-**Why this exists:** Sundance offered the **SunSmart** Wi-Fi module and app for these spas. The SunSmart module is no longer available, so these spas can only be operated at their panel. This bridge replaces it: built from standard parts, connected locally to Home Assistant, no cloud. What the old SunSmart app reveals about the module: [docs/sunsmart_app.md](docs/sunsmart_app.md).
+**Why this exists:** Sundance offered the **SunSmart** Wi-Fi module and app for these spas. The SunSmart module (v1, for pools before 2016) is no longer available, so these spas can only be operated at their panel. This bridge replaces it: built from standard parts, connected locally to Home Assistant, no cloud. What the old SunSmart app reveals about the module: [docs/sunsmart_app.md](docs/sunsmart_app.md).
 
 This project took many experiments at the spa and a fair amount of AI budget. If it helps you, a coffee is welcome – but never expected.
 
