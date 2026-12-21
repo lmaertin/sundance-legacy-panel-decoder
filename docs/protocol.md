@@ -26,6 +26,7 @@ The panel reference image ([panel_reference.png](panel_reference.png)) comes fro
 | `recordings/keys/*.sr` | 8 MHz | panel unplugged (KEYS direction), DISPLAY key test (2026-12-12; different channel mapping, see [reproducing_measurements.md](reproducing_measurements.md)) |
 | `recordings/boot/*.log` | 8 MHz | text logs of power cycles, key presses and symbol-bit changes (2026-12-12) |
 | live sessions 2026-12-06 and 2026-12-12 | 8 MHz | keys 5–14 and all symbols in section 3.6, learned with the client; values in `sundance_profile.json` |
+| bridge on the spa, 2026-12-19/20 | – | key presses through the bridge, set temperature, Standard/Economy, clock and date menus (section 4.4) |
 
 Sample at 8 MHz or more (bus clock is 1 MHz).
 
@@ -190,7 +191,6 @@ Notes:
 - Jets 1, Jets 2 and Blower each switch **two** bits that always change together (measured); client, decoder and bridge read both, so the on/off state is reliable.
 - Bit 1.3 is on in the clock view (open; perhaps the colon or "START" text).
 - In the Economy menu the steps are shifted (CYCLE shows cycle 1 directly); bits 4.2/4.1 might be the cycle number (open).
-- First attempt (2026-12-12) stored sanitizer as 5.2 + 2.2. That was wrong: the mode had changed at the same moment. Corrected the same day.
 
 ## 4. Keys
 
@@ -222,12 +222,12 @@ sequenceDiagram
 | 6 | Jets 1 | toggles pump 1 |
 | 7 | Jets 2 | toggles pump 2 |
 | 8 | Select | e.g. 12:00 ↔ 8:00 in the filter menu; starts the circulation pump |
-| 9 | Display | temperature ↔ clock |
+| 9 | Display | shows the clock for a few seconds, then back to the water temperature |
 | 10 | Cycle | steps through F1L, U, CirC … |
-| 11 | Mode | Standard ↔ Economy |
+| 11 | Mode | Standard ↔ Economy; shortly after DISPLAY it opens the clock setting or the lock instead (manual, see 4.4) |
 | 12 | Cooler | first press shows the setpoint, each further press −1.0 °C |
 | 13 | Invert | rotates the display |
-| 14 | Warmer | setpoint +1.0 °C |
+| 14 | Warmer | first press shows the setpoint, each further press +1.0 °C |
 
 Positions 0–4 and 15 are never used. **Light and Light Mode produce nothing on this bus**: the panel has a second cable (Mini-DIN) to the LED controller "DCU" that carries the light commands (user).
 
@@ -245,6 +245,14 @@ Evaluated with `tools/keys_measure.py analyze` (resolution 42 ns).
 Conclusion: both sides shift on the **rising** edge and the other side samples on the next rising edge. A key bit for position n must be present from rising edge n−1 (counted from STB, position 0 = first edge) until shortly after rising edge n.
 
 The bridge presses keys this way (measured 2026-12-19): an OR gate in the KEYS line, the bit driven 200 ns after edge n−1 until 240 ns after edge n, for 25 frames. The controller accepts such presses like real ones (Display, Invert, Warmer, Cooler and Mode checked). The next key word must be ready within the ≈7.4 ms pause after the 16 key clocks, because the next strobe follows the last display clock after only 0.2–6 µs.
+
+### 4.4 Menus and setpoint, as used by the bridge (measured 2026-12-19/20)
+
+- **Setpoint:** the first WARMER or COOLER press only shows the setpoint (e.g. `27.0C`, symbol set_temp); each further press changes it by 1.0 °C. After a few seconds without a key the display returns to the water temperature. Range on this spa 26–40 °C (26.0 reached, measured; upper limit from the user). The bus carries the setpoint only while it is shown.
+- **Standard/Economy:** one MODE press swaps the symbol bits 2.2 and 5.2 (3.6).
+- **Clock setting** (DISPLAY, MODE, DISPLAY, from the manual): the hour is shown with a dot (`' 2.  '`) plus the AM or PM symbol, the minutes as `'  .16'`; WARMER/COOLER change the value by 1. A press that follows the last change by about 0.2 s is ignored, so the bridge waits 0.8 s after each change. Without a change the menu closes after 5 s. After the minutes were changed it did **not** close by itself (> 20 s, contrary to the manual); one more DISPLAY and the spa stored the time 5 s later.
+- **Date:** after the minutes, DISPLAY moves on to month, day, year (2 digits, `0` = 2000) and weekday (1 = Sunday, from the manual). After a power cut the spa starts at Sunday 2000-01-02. Month and day wrap around (12 → 1, 31 → 1). The menu closes by itself after the weekday.
+- **Clock display:** 12 h with the AM/PM symbols (0.7/0.6); the bridge converts it to 24 h (` 5:09` + PM = 17:09).
 
 ## 5. Processing
 
@@ -270,9 +278,9 @@ Tools: the sigrok decoder (`decoder/sundance_panel`), the interactive client (`t
 |---|---|
 | cycle_running | log passively until a filter cycle starts |
 | dot 2 in clock mode, bit 1.3 | meaning open |
-| byte 5 bits 5 and 6 | constant 1 in both polarities |
+| byte 5 bits 5 and 6 | constant 1 in both polarities; meaning open |
 | " 21A" without panel / " 2.1A" at boot | meaning open (version or error message?) |
-| Mini-DIN cable panel → DCU (light) | pinout and signal type open; measure voltage before connecting an analyzer |
+| Mini-DIN cable panel → DCU (light) | pinout and signal type open; not planned for the bridge (community extensions welcome); measure voltage before connecting an analyzer |
 | sigrok decoder | flickering decimal point not handled yet; untested in PulseView |
 
 Injected key presses make the controller switch heater, pumps and ozone generator like real presses. Never bypass the controller's overheat protection. The controller carries mains voltage; work only on the low-voltage panel cable.
