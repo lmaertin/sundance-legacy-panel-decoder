@@ -13,8 +13,6 @@ This project took many experiments at the spa and a fair amount of AI budget. If
 >
 > Tested on one Sundance 880 spa built in 2014. Use at your own risk: a spa controller carries mains voltage, and modifying it may void your warranty.
 
-![Panel reference](docs/panel_reference.png)
-
 ## Status (2026-12-21)
 
 | Area | State |
