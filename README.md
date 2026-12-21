@@ -105,7 +105,7 @@ You do not need the bridge to look at your own spa's bus. A cheap 8-channel USB 
 
 Pin 1 is marked with a triangle on the connector (usually the red wire). More detail and troubleshooting: [docs/reproducing_measurements.md](docs/reproducing_measurements.md) section 2.
 
-The Y cable has to be made by hand from two 2×5 IDC plugs, one 2×5 IDC socket and 10-wire ribbon cable. **Cut the key (nose) off the standard 2×5 IDC connector that goes into the spa controller**, otherwise it does not fit into the controller's socket. The notch still lines up with the socket, so the orientation stays the same as with the original panel cable.
+**Y cable – easiest way:** take a ready-made 10-pin (2×5) IDC extension cable and press one extra 2×5 IDC connector onto the ribbon somewhere in the middle (a vise or IDC crimp tool is enough). The extension goes between controller and panel, the extra connector is the analyzer tap. Alternatively build it from two 2×5 IDC plugs, one 2×5 IDC socket and 10-wire ribbon cable. Either way, **cut the key (nose) off the 2×5 IDC connector that goes into the spa controller**, otherwise it does not fit into the controller's socket. The notch still lines up with the socket, so the orientation stays the same as with the original panel cable.
 
 **2. Check the analyzer:** spa on, analyzer on USB, `sigrok-cli --scan` should list `fx2lafw`.
 
