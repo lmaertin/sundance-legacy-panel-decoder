@@ -16,6 +16,7 @@ Setup used for the recordings in this repository (lmaertin, in the issue):
 - A **2×5 ribbon extension cable with a third connector** crimped onto it: controller J7 ↔ panel stays connected, and the third connector goes to the logic analyzer.
 - The logic analyzer has the same 2×5 connector, so the analyzer channel numbers D0–D7 follow the J7 pin order. **Do not plug it in 1:1, though:** J7 pins 2 and 4 carry 12 V (measured later), which would reach analyzer inputs rated for about 5 V. Connect only pins 5–8 and 10 with single wires (see the table in the [README](../README.md#first-steps-with-a-logic-analyzer)).
 - Orientation: the side of the socket with the **gap** is on the same side as the **nose** (key) of the original display connector.
+- The cable is made by hand from two 2×5 IDC plugs, one 2×5 IDC socket and 10-wire ribbon cable. The key (nose) of the standard 2×5 IDC connector that goes into the spa controller must be **cut off**, otherwise it does not fit into the controller's socket; the notch still lines up.
 
 With this cable, the signals in this repository appear on CLK = D7, STB = D6, DATA = D5, KEYS = D4 (measured, see [protocol.md](protocol.md)). D0–D3 are not used by the decoder.
 
