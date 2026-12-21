@@ -79,7 +79,7 @@ A Raspberry Pi Pico 2 W on an adapter board between the spa controller and the p
 | [docs/protocol.md](docs/protocol.md) | the protocol: signals, frame, display encoding, symbol bits, keys, timing, open points |
 | [docs/hardware.md](docs/hardware.md) | bridge hardware: circuit, jumpers, BOM, perfboard build, PCB Rev 1, installation |
 | [firmware/README.md](firmware/README.md) | bridge firmware: features, building, MQTT, web interface; [changelog](firmware/CHANGELOG.md) |
-| [docs/wiring.md](docs/wiring.md) | tapping the J7 ribbon cable; third-party background from the balboa_worldwide_app issue |
+| [docs/wiring.md](docs/wiring.md) | tapping the J7 ribbon cable; third-party background from [balboa_worldwide_app#97](https://github.com/ccutrer/balboa_worldwide_app/issues/97) |
 | [docs/reproducing_measurements.md](docs/reproducing_measurements.md) | **how to repeat every measurement** on your own spa |
 | [docs/client.md](docs/client.md) | interactive client, guided learning program, boot logger |
 | [docs/learning_programs.md](docs/learning_programs.md) | key sequences per LCD symbol (from the owner's manual) |

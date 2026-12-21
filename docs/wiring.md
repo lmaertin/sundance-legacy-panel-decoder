@@ -7,11 +7,11 @@ Reference: discussion in [ccutrer/balboa_worldwide_app#97 "Support for Sundance 
 - Panel: Sundance Spas control panel LCD, P/N **6600-882** (880 series, 2 pumps, 2012 model).
 - The panel plugs into connector **J7** on the spa controller board with a **2×5 (10-pin) ribbon cable**. This is the 96-bit bus described in [protocol.md](protocol.md).
 - The second cable from the panel, a **mini-DIN**, goes to the LED controller (DCU, Rosstech DCU706B). It carries only the light commands. The [SunSmart installation guide (6530-516 Rev A)](third_party/sundance_sunsmart_installation_guide_6530-516_RevA.pdf) also shows J7 as the connection to the spa controller and the mini-DIN as the LED link.
-- This is **not** RS-485: there is no `7E … 7E` UART framing, but a clocked, latch-delimited shift-register bus. An RS-485/RS-422 adapter only shows noise; a logic analyzer is needed (see the comparison with the Sundance 780 in the issue).
+- This is **not** RS-485: there is no `7E … 7E` UART framing, but a clocked, latch-delimited shift-register bus. An RS-485/RS-422 adapter only shows noise; a logic analyzer is needed (see the comparison with the Sundance 780 in [balboa_worldwide_app#97](https://github.com/ccutrer/balboa_worldwide_app/issues/97)).
 
 ## Tapping the cable
 
-Setup used for the recordings in this repository (lmaertin, in the issue):
+Setup used for the recordings in this repository (lmaertin, in [balboa_worldwide_app#97](https://github.com/ccutrer/balboa_worldwide_app/issues/97)):
 
 - A **2×5 ribbon extension cable with a third connector** crimped onto it: controller J7 ↔ panel stays connected, and the third connector goes to the logic analyzer.
 - The logic analyzer has the same 2×5 connector, so the analyzer channel numbers D0–D7 follow the J7 pin order. **Do not plug it in 1:1, though:** J7 pins 2 and 4 carry 12 V (measured later), which would reach analyzer inputs rated for about 5 V. Connect only pins 5–8 and 10 with single wires (see the table in the [README](../README.md#first-steps-with-a-logic-analyzer)).
@@ -37,7 +37,7 @@ The third-party table below shows the same layout turned by 180° (GND on the le
 
 ## Voltages on J7 (third-party measurement)
 
-Measured by suaveolent on a 2012 Sundance 880 (multimeter, DC, pin labels as in the issue):
+Measured by suaveolent on a 2012 Sundance 880 (multimeter, DC, pin labels as in [balboa_worldwide_app#97](https://github.com/ccutrer/balboa_worldwide_app/issues/97)):
 
 | | | | | |
 |---|---|---|---|---|
