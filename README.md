@@ -15,6 +15,10 @@ This project took many experiments at the spa and a fair amount of AI budget. If
 >
 > Tested on one spa only (see [Compatible spas](#compatible-spas)). Use at your own risk: a spa controller carries mains voltage, and modifying it may void your warranty.
 
+![Web interface: Monitor & Control page](docs/images/webui.png)
+
+*Web interface of the bridge (page Monitor & Control): live panel display with LCD symbols, target temperature, heat mode, panel keys, bus and network status.*
+
 ## Compatible spas
 
 | Spa | Year | State |
@@ -60,10 +64,6 @@ A Raspberry Pi Pico 2 W on an adapter board between the spa controller and the p
 - **Home Assistant via MQTT discovery:** thermostat with heat mode (comfort/eco), switches for jets 1/2 and blower, buttons for all panel keys, sensors for display, temperatures, LCD symbols and diagnostics.
 - **Web interface** on the device: live display with all LCD symbols, panel keys, target temperature and heat mode, network/MQTT/Home Assistant settings, spa clock (manual or NTP), firmware update over the network, settings backup.
 - **Safety:** every press is checked behind the OR gate, a wrong bit locks pressing until reboot, presses are rate-limited, and a jumper (JP1) decides in hardware whether the bridge may press keys at all.
-
-![Web interface: Monitor & Control page](docs/images/webui.png)
-
-*Web interface of the bridge (page Monitor & Control): live panel display with LCD symbols, target temperature, heat mode, panel keys, bus and network status.*
 
 | PCB Rev 1 (KiCad render) | Perfboard build (KiCad model) |
 |---|---|
