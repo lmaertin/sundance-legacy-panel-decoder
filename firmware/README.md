@@ -121,7 +121,7 @@ Compares decoding with the Python client on all recordings, simulates the contro
 
 ## Open
 
-- JP1 read-only (C-P) not yet checked on the device; LAN mode (W5500) not tested on the device.
+- LAN mode (W5500) not tested on the device yet; planned together with support for the Pico 2 without Wi-Fi.
 - Long-term stability over weak WiFi (−80 dBm at the spa): two outages with watchdog restarts seen (2026-12-19/20).
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md).

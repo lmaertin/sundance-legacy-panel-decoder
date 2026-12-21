@@ -8,9 +8,9 @@ Read-only: nothing is sent. Two questions:
   direction  Does the panel drive D4 (direction panel -> controller)? Needs a cut D4 wire.
 
 Usage
-  python3 tools/keys_messung.py analyze recordings/swap2.zip     (existing capture)
-  python3 tools/keys_messung.py timing    [--rate 24m] [--seconds 4]   (live, guided)
-  python3 tools/keys_messung.py direction [--rate 8m]  [--seconds 6]   (live, guided)
+  python3 tools/keys_measure.py analyze recordings/swap2.zip     (existing capture)
+  python3 tools/keys_measure.py timing    [--rate 24m] [--seconds 4]   (live, guided)
+  python3 tools/keys_measure.py direction [--rate 8m]  [--seconds 6]   (live, guided)
 Channels as usual: --channels clk=D7,strobe=D6,data=D5,keys=D4
 German mode names (analyse, richtung) still work.
 """
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sundance_client import load_sr, make_frame   # same decoding as the client
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUTDIR = os.path.join(HERE, 'recordings', 'messung_keys')
+OUTDIR = os.path.join(HERE, 'recordings', 'keys')
 
 
 # ---------------------------------------------------------------- helpers
@@ -56,7 +56,7 @@ def frames_from(sig):
 
 
 # ---------------------------------------------------------------- timing
-def analyse_timing(sig, fs):
+def analyze_timing(sig, fs):
     print('\n=== Timing (sample rate %.0f MHz, resolution %.0f ns) ===' % (fs / 1e6, 1e9 / fs))
     if fs < 16e6:
         print('NOTE: below 16 MHz the resolution is too coarse for timing statements (24 MHz recommended).')
@@ -121,8 +121,8 @@ def analyse_timing(sig, fs):
 
 
 # ---------------------------------------------------------------- direction
-def analyse_richtung(sig, fs, seite):
-    print('\n=== Direction of D4 (measuring point: %s side of the cut D4 wire) ===' % seite)
+def analyze_direction(sig, fs, side):
+    print('\n=== Direction of D4 (measuring point: %s side of the cut D4 wire) ===' % side)
     fr = frames_from(sig)
     print('Frames with 96 clocks: %d' % len(fr))
     if len(fr) < 10: print('Too few frames - check wiring/channels.'); return
@@ -143,7 +143,7 @@ def analyse_richtung(sig, fs, seite):
     print('Display texts: %s  (%d changes)' % (' -> '.join(dict.fromkeys(texts)), changes))
     print()
     aktiv = toggles > 100 and loop_ok > 0.9 * loop_n
-    if seite == 'panel':
+    if side == 'panel':
         if aktiv and keyframes:
             print('-> Echo AND key bits still arrive on the panel side: the PANEL drives D4 (measured).')
         elif aktiv:
@@ -191,43 +191,43 @@ Safety first
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('modus', choices=['analyze', 'timing', 'direction', 'analyse', 'richtung'])
-    ap.add_argument('datei', nargs='?', help='analyze only: capture (.sr/.zip)')
+    ap.add_argument('mode', choices=['analyze', 'timing', 'direction', 'analyse', 'richtung'])
+    ap.add_argument('file', nargs='?', help='analyze only: capture (.sr/.zip)')
     ap.add_argument('--driver', default='fx2lafw')
     ap.add_argument('--rate')
-    ap.add_argument('--seconds', '--sekunden', dest='sekunden', type=float)
+    ap.add_argument('--seconds', '--sekunden', dest='seconds', type=float)
     ap.add_argument('--channels', default='clk=D7,strobe=D6,data=D5,keys=D4')
     a = ap.parse_args()
     chmap = dict(x.split('=') for x in a.channels.split(','))
-    a.modus = {'analyze': 'analyse', 'direction': 'richtung'}.get(a.modus, a.modus)
+    a.mode = {'analyse': 'analyze', 'richtung': 'direction'}.get(a.mode, a.mode)
 
-    if a.modus == 'analyse':
-        if not a.datei: raise SystemExit('analyze needs a file.')
-        sig, fs = load(a.datei, chmap); analyse_timing(sig, fs); return
+    if a.mode == 'analyze':
+        if not a.file: raise SystemExit('analyze needs a file.')
+        sig, fs = load(a.file, chmap); analyze_timing(sig, fs); return
 
     print(SAFETY)
-    if a.modus == 'timing':
-        rate, sec = a.rate or '24m', a.sekunden or 4
+    if a.mode == 'timing':
+        rate, sec = a.rate or '24m', a.seconds or 4
         print('Timing measurement (%s, %.0f s). Usual wiring, cut nothing.' % (rate, sec))
         print('During the capture press DISPLAY briefly twice (only changes the display).')
         ask('Enter = start capture. When "Starting:" appears, wait about 1 s, then press. ')
         path = capture(a.driver, rate, sec, 'timing')
-        sig, fs = load(path, chmap); analyse_timing(sig, fs)
+        sig, fs = load(path, chmap); analyze_timing(sig, fs)
     else:
-        rate, sec = a.rate or '8m', a.sekunden or 6
+        rate, sec = a.rate or '8m', a.seconds or 6
         print("""Direction measurement. Preparation (power off!):
   - Cut the D4 wire (KEYS) between controller and panel; all other wires stay connected.
   - Connect analyzer channel D4 to ONE side of the cut (panel or controller side).
   - Simpler alternative (used on 2026-12-12): unplug the panel and measure on the controller side.
   Ideally measure both sides one after the other (run the script twice).
   During the capture press DISPLAY briefly twice.""")
-        seite = ''
-        while seite not in ('p', 'c', 's'):
-            seite = ask('Which side is analyzer D4 connected to? [p]anel / [c]ontroller: ')
-        seite = 'panel' if seite == 'p' else 'controller'
+        side = ''
+        while side not in ('p', 'c', 's'):
+            side = ask('Which side is analyzer D4 connected to? [p]anel / [c]ontroller: ')
+        side = 'panel' if side == 'p' else 'controller'
         ask('Enter = start capture (after "Starting:" wait about 1 s, then press DISPLAY twice). ')
-        path = capture(a.driver, rate, sec, 'richtung_' + seite)
-        sig, fs = load(path, chmap); analyse_richtung(sig, fs, seite)
+        path = capture(a.driver, rate, sec, 'direction_' + side)
+        sig, fs = load(path, chmap); analyze_direction(sig, fs, side)
         print('\nAfterwards reconnect D4 (power off).')
 
 if __name__ == '__main__':

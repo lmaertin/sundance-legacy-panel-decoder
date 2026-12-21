@@ -69,9 +69,8 @@ What [protocol.md](protocol.md) section 2 says and how to confirm it:
 
 | Claim | Confirm with |
 |---|---|
-| CLK 1 MHz, 96 clocks per frame | `python3 tools/keys_messung.py analyze check.sr` (prints CLK high/low times and "Frames with 96 clocks") |
+| CLK 1 MHz, 96 clocks per frame | `python3 tools/keys_measure.py analyze check.sr` (prints CLK high/low times and "Frames with 96 clocks") |
 | STB 84 µs every ≈8 ms | same output ("STB pulse width"), or measure in PulseView |
-| KEYS echoes DATA one frame later | PulseView: in the 80-bit display part, KEYS repeats the DATA bits of the previous frame |
 
 ## 4. Pin voltages
 
@@ -85,7 +84,7 @@ Expected (measured 2026-12-12): pins 1/3 ≈4.95 V, pins 2/4 ≈12.2 V, pin 5 (K
 2. Spa on, capture 4 s:
 
 ```bash
-python3 tools/keys_messung.py direction --seconds 4
+python3 tools/keys_measure.py direction --seconds 4
 ```
 
 or manually:
@@ -137,32 +136,32 @@ Then switch the spa off and on at the breaker. The log (`recordings/boot/boot_*.
 
 For `cycle_running`, let it run overnight (laptop on power, sleep disabled), e.g. `--minutes 720`, and look for a bit change at the programmed filter-cycle start.
 
-## 9. Key-bit timing (for later injection)
+## 9. Key-bit timing
 
 From the 24 MHz capture in the repository:
 
 ```bash
-python3 tools/keys_messung.py analyze recordings/swap2.zip
+python3 tools/keys_measure.py analyze recordings/swap2.zip
 ```
 
 Live at 24 MHz (press a key during the capture when prompted):
 
 ```bash
-python3 tools/keys_messung.py timing --rate 24m --seconds 4
+python3 tools/keys_measure.py timing --rate 24m --seconds 4
 ```
 
-Expected: DATA and KEYS change 0.1–0.4 µs after the rising CLK edge ("after last rising CLK edge"); key bit n is present from rising edge n−1 until shortly after edge n ("Key bit position … high from −790 ns to +250 ns").
+Expected: DATA and KEYS change 0.1–0.4 µs after the rising CLK edge ("after last rising CLK edge"); key bit n is present from rising edge n−1 until shortly after edge n ("Key bit position … high from −790 ns to +250 ns"). The bridge drives its key presses with this timing ([protocol.md](protocol.md) section 4.3).
 
 ## 10. Replaying the captures in this repository
 
 | Folder | Channel mapping |
 |---|---|
 | `recordings/` | default (`clk=D7,strobe=D6,data=D5,keys=D4`) |
-| `recordings/messung_keys/` | `--channels clk=D6,strobe=D5,data=D4,keys=D7` (wires were plugged differently that day) |
+| `recordings/keys/` | `--channels clk=D6,strobe=D5,data=D4,keys=D7` (wires were plugged differently that day) |
 | `recordings/boot/` | text logs, no channels |
 
 ```bash
 python3 tools/sundance_client.py --file recordings/12-00_8-00.zip
-python3 tools/sundance_client.py --file recordings/messung_keys/taste_display_20261212-162505.sr \
+python3 tools/sundance_client.py --file recordings/keys/key_display_20261212-162505.sr \
   --channels clk=D6,strobe=D5,data=D4,keys=D7
 ```

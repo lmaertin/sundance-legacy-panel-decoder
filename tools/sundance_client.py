@@ -1064,8 +1064,8 @@ class Shell(cmd.Cmd):
 
 # Channel mapping like a 1:1 plug: J7 pin 5 KEYS -> CH5 = D4, 6 DATA -> CH6 = D5, 7 STB -> CH7 = D6,
 # 8 CLK -> CH8 = D7 (measured 2026-12-12). Valid live (Dupont wires, leave pins 1-4 free!) and for the
-# captures in recordings/. Exception: the 2026-12-12 captures in recordings/messung_keys/
-# (richtung_panel_ab_*, taste_display_*): replay with --channels clk=D6,strobe=D5,data=D4,keys=D7.
+# captures in recordings/. Exception: the 2026-12-12 captures in recordings/keys/
+# (direction_panel_unplugged_*, key_display_*): replay with --channels clk=D6,strobe=D5,data=D4,keys=D7.
 CH_LIVE = CH_FILE = 'clk=D7,strobe=D6,data=D5,keys=D4'
 
 def main():

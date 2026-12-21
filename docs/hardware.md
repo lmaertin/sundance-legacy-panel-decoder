@@ -126,7 +126,7 @@ Sum: 16.57 € (without board). Cables spa ↔ J1 and J2 ↔ panel:
 
 Availability at reichelt on 2026-12-21: everything in stock except WSL 10G (from 2027-02-08), DEBO SPI RJ45 (from 2026-12-22) and BL 1X20G 2,54 (from 2026-12-21); RAD 10/35 limited stock.
 
-Without LAN, leave U4, PS2 and C5 out; the firmware then uses Wi-Fi. The module needs up to about 200 mA at 3.3 V (reichelt specification), more than the Pico's 3.3 V output should deliver, hence the separate regulator PS2. The W5500 module pinout is taken from its datasheet; **LAN mode has not been tested on the device yet** (open).
+Without LAN, leave U4, PS2 and C5 out; the firmware then uses Wi-Fi. The module needs up to about 200 mA at 3.3 V (reichelt specification), more than the Pico's 3.3 V output should deliver, hence the separate regulator PS2. The W5500 module pinout is taken from its datasheet; **LAN mode has not been tested on the device yet** (open; planned together with firmware support for the Pico 2 without Wi-Fi).
 
 **Board and enclosure:** the PCB from section 4 (made from the Gerber files, e.g. at JLCPCB), or a double-sided perfboard 70 × 90 mm (31 × 26 holes) for section 3. Enclosures that fit the PCB: Hammond **1554F** (above) or Gainta **G212** (115 × 90 × 55 mm). Both have M3 brass inserts on a 77 × 68 mm pattern. You also need two or three cable glands (M16) for the ribbon cables and, with LAN, the patch cable.
 

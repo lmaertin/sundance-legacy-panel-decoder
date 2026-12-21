@@ -13,9 +13,8 @@ Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the 
 - `docs/images/` – PCB renders and web UI screenshots for the README.
 - `decoder/sundance_panel/` – sigrok decoder, tested with sigrok-cli 0.7.2. `SIGROKDECODE_DIR=$PWD/decoder sigrok-cli -i recordings/12-00_8-00.zip -P sundance_panel:clk=D7:strobe=D6:data=D5:keys=D4 -A sundance_panel=text:key`. PulseView untested; flickering decimal point not handled yet.
 - `tools/sundance_client.py` – interactive client (`--live` or `--file X.zip`). Commands: guide, status, watch, watchbits, learnkey, learnsymbol, wizard (parts mode, filtermenu, clock, lock, filter; reads the mode from the bus), keys, symbols, save/load, quit. German aliases anleitung/lernprogramm. Loads/saves `sundance_profile.json`.
-- `tools/bootlog.py` – long-term logger to `recordings/boot/`; `tools/keys_messung.py` – KEYS timing (`analyze`, `timing`) and direction (`direction`).
-- `recordings/` – captures at 8/24 MHz (default channels); `recordings/messung_keys/` uses `clk=D6,strobe=D5,data=D4,keys=D7`; `recordings/boot/` text logs.
-- `legacy/` – superseded early exploration.
+- `tools/bootlog.py` – long-term logger to `recordings/boot/`; `tools/keys_measure.py` – KEYS timing (`analyze`, `timing`) and direction (`direction`).
+- `recordings/` – captures at 8/24 MHz (default channels); `recordings/keys/` uses `clk=D6,strobe=D5,data=D4,keys=D7`; `recordings/boot/` text logs.
 
 ## Hardware / live (measured)
 Analyzer: Saleae Logic clone, fx2lafw, 8 MHz. Header CH1/CH2 … CH7/CH8, CLK/GND; CHn = D(n−1); the analyzer's CLK pin is a clock input, not GND. fx2lafw keeps the original bit position in `-O binary` → the client always enables D0–D7. sigrok-cli runs with its own stdin pipe and process group.
@@ -23,7 +22,7 @@ Analyzer: Saleae Logic clone, fx2lafw, 8 MHz. Header CH1/CH2 … CH7/CH8, CLK/GN
 J7 (measured 2026-12-12): 1 5 V, 2 12 V, 3 5 V, 4 12 V, 5 KEYS, 6 DATA, 7 STB, 8 CLK, 9 GND, 10 GND. Never plug the analyzer 1:1 (12 V on CH2/CH4). Dupont wires: pin 5→CH5, 6→CH6, 7→CH7, 8→CH8, 10→GND. Without solid GND: glitches and USB dropouts. Panel drives KEYS; controller drives CLK/STB/DATA (without panel: KEYS constant high, display " 21A").
 
 ## Bus (measured)
-CLK D7 (1 MHz, data on rising edge), STB D6 (84 µs, every ≈8.04 ms), DATA D5, KEYS D4. 96 clocks per frame: 16 key bits (one-hot), then 80 display bits. KEYS in the 80-bit part = DATA of the previous frame. Sample at 8 MHz or more.
+CLK D7 (1 MHz, data on rising edge), STB D6 (84 µs, every ≈8.04 ms), DATA D5, KEYS D4. 96 clocks per frame: 16 key bits (one-hot), then 80 display bits. Sample at 8 MHz or more.
 
 ## Display
 - Bytes 6..9 = 7-segment (byte 9 left, bits 0-6 a-g, bit 7 dot, active low). 7 appears as a,b,c,f.
@@ -38,11 +37,10 @@ CLK D7 (1 MHz, data on rising edge), STB D6 (84 µs, every ≈8.04 ms), DATA D5,
 5 Blower, 6 Jets 1, 7 Jets 2, 8 Select, 9 Display, 10 Cycle, 11 Mode, 12 Cooler, 13 Invert, 14 Warmer. Light/Light Mode go over the mini-DIN cable to the LED controller "DCU".
 
 ## Open / next steps
-- cycle_running (log a filter-cycle start with bootlog), meaning of the 2nd bit for Jets/Blower, dot 2 / bit 1.3.
+- cycle_running (log a filter-cycle start with bootlog), dot 2 / bit 1.3.
 - Mini-DIN panel → DCU: pinout, signal type; measure the voltage first.
 - Decoder: flickering dot, PulseView test.
-- KEYS echo of DATA: present in Y-cable captures, absent at the installed adapter (cause open).
-- Bridge: LAN (W5500) and JP1 read-only not tested on the device; PCB Rev 1 not manufactured.
+- Bridge: LAN (W5500) not tested on the device (planned with Pico 2 without Wi-Fi support); PCB Rev 1 not manufactured.
 
 ## Rules
 No claims without measurement; keep the levels (measured/plausible/open). Language: English. Don't publish third-party documents (manuals, datasheets, dealer photos). Pressing keys switches heater/pumps/ozone: never bypass the overheat protection, mind mains voltage.

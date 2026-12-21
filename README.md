@@ -1,6 +1,6 @@
 # sundance-legacy-panel-decoder
 
-Reverse engineering of the control-panel bus of legacy Sundance spas (880 series, before the RS485 panels of about 2016), plus a small bridge that connects such a spa to Home Assistant. A Raspberry Pi Pico 2 W on an adapter board reads the panel's display and keys from the bus and can press panel keys. It reports to Home Assistant via MQTT and has its own web interface.
+Reverse engineering of the control-panel bus of legacy Sundance spas (880 series, before the [RS485 panels](https://github.com/ccutrer/balboa_worldwide_app/blob/main/doc/protocol.md) of about 2016), plus a small bridge that connects such a spa to Home Assistant. A Raspberry Pi Pico 2 W on an adapter board reads the panel's display and keys from the bus and can press panel keys. It reports to Home Assistant via MQTT and has its own web interface.
 
 This project took many experiments at the spa and a fair amount of AI budget. If it helps you, a coffee is welcome – but never expected.
 
@@ -72,7 +72,6 @@ A Raspberry Pi Pico 2 W on an adapter board between the spa controller and the p
 | [docs/learning_programs.md](docs/learning_programs.md) | key sequences per LCD symbol (from the owner's manual) |
 | [docs/sunsmart_app.md](docs/sunsmart_app.md) | what the SunSmart Wi-Fi app reveals (third-party source) |
 | [decoder/sundance_panel/README.md](decoder/sundance_panel/README.md) | sigrok / PulseView protocol decoder |
-| [legacy/README.md](legacy/README.md) | superseded early exploration |
 
 ## Quick start (logic analyzer)
 
@@ -98,24 +97,17 @@ Type `guide` in the client for a walkthrough, `wizard` for the guided learning p
 
 | Path | Content |
 |---|---|
-| `tools/` | `sundance_client.py` (interactive client), `bootlog.py` (long-term logger), `keys_messung.py` (KEYS timing/direction), `test_decoder.py` |
+| `tools/` | `sundance_client.py` (interactive client), `bootlog.py` (long-term logger), `keys_measure.py` (KEYS timing/direction), `test_decoder.py` |
 | `decoder/sundance_panel/` | sigrok protocol decoder |
 | `firmware/` | bridge firmware (Arduino-Pico core), host tests, OTA script |
 | `hardware/` | perfboard plan generator, KiCad projects, Gerber files |
 | `recordings/` | captures (`.sr`/`.zip`) and boot logs |
 | `sundance_profile.json` | learned keys and symbol bits of the reference spa |
 | `docs/` | documentation and images |
-| `legacy/` | superseded early scripts and analyses |
 
 ## Safety
 
 A spa controller carries mains voltage and switches heaters and pumps. Work only on the low-voltage panel cable, plug and unplug only with the spa switched off at the breaker, and never connect a 5 V logic analyzer to the 12 V pins of J7. The bridge only presses keys like a person would; it never bypasses the controller's overheat or flow protection.
-
-## Related
-
-- Newer Sundance/Balboa RS-485 systems: [Balboa protocol documentation](https://github.com/ccutrer/balboa_worldwide_app/blob/main/doc/protocol.md); discussion of this panel in [ccutrer/balboa_worldwide_app#97](https://github.com/ccutrer/balboa_worldwide_app/issues/97)
-- Older Balboa GL/EL systems (a different legacy family): [balboa_GL_ML_spa_control](https://github.com/netmindz/balboa_GL_ML_spa_control)
-- [sundance-capture-cockpit](https://github.com/lmaertin/sundance-capture-cockpit) – web UI for annotated captures
 
 ## License
 

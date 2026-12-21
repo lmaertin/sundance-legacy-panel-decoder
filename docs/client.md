@@ -22,7 +22,7 @@ python3 tools/sundance_client.py --file recordings/12-00_8-00.zip
 | `--live` | | read live via `sigrok-cli --continuous` (always enables D0–D7, because the bit position in `-O binary` depends on the driver) |
 | `--driver` | `fx2lafw` | sigrok driver (live only) |
 | `--rate` | `8m` | sample rate (live only) |
-| `--channels` | `clk=D7,strobe=D6,data=D5,keys=D4` | channel mapping (J7 pin 5→CH5, 6→CH6, 7→CH7, 8→CH8, 10→GND). For `recordings/messung_keys/` use `clk=D6,strobe=D5,data=D4,keys=D7` |
+| `--channels` | `clk=D7,strobe=D6,data=D5,keys=D4` | channel mapping (J7 pin 5→CH5, 6→CH6, 7→CH7, 8→CH8, 10→GND). For `recordings/keys/` use `clk=D6,strobe=D5,data=D4,keys=D7` |
 | `--profile` | `sundance_profile.json` | profile with learned keys and symbol bits |
 | `--realtime` | `0` | replay speed for `--file` (1 = real time) |
 
@@ -79,12 +79,12 @@ Caution with `filter`: the filter menu shows either the reminder interval or the
 }
 ```
 
-The profile in this repository is the measured state of 2026-12-12; `docs/profile_2026-12-06.json` is an older snapshot.
+The profile in this repository is the measured state of 2026-12-12.
 
 ## Other tools
 
 | Tool | Purpose |
 |---|---|
 | `tools/bootlog.py` | long-running logger: bus active/silent, display changes, key presses and symbol-bit changes with wall-clock time to `recordings/boot/boot_*.log`; type text + Enter to add markers. Options `--minutes`, `--channels`, `--driver`, `--rate`, `--profile` |
-| `tools/keys_messung.py` | KEYS measurements for later injection: `analyze FILE` (timing of KEYS/DATA relative to CLK from a capture), `timing` (live, 24 MHz), `direction` (live, direction with the KEYS wire cut) |
+| `tools/keys_measure.py` | KEYS measurements: `analyze FILE` (timing of KEYS/DATA relative to CLK from a capture), `timing` (live, 24 MHz), `direction` (live, direction with the KEYS wire cut) |
 | `tools/test_decoder.py` | checks the sigrok decoder against the captures |

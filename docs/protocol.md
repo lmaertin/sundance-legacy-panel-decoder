@@ -23,7 +23,7 @@ The panel reference image ([panel_reference.png](panel_reference.png)) comes fro
 | `recordings/F1L_U_CirC.zip` | 8 MHz | display F1L, U, CirC, six key presses |
 | `recordings/swap2.zip` | 24 MHz | display 29.1C, normal and rotated, six key presses |
 | `recordings/light_test.sr` | 8 MHz | 60 s idle, 34.8C/34.7C, no key press |
-| `recordings/messung_keys/*.sr` | 8 MHz | panel unplugged (KEYS direction), DISPLAY key test (2026-12-12; different channel mapping, see [reproducing_measurements.md](reproducing_measurements.md)) |
+| `recordings/keys/*.sr` | 8 MHz | panel unplugged (KEYS direction), DISPLAY key test (2026-12-12; different channel mapping, see [reproducing_measurements.md](reproducing_measurements.md)) |
 | `recordings/boot/*.log` | 8 MHz | text logs of power cycles, key presses and symbol-bit changes (2026-12-12) |
 | live sessions 2026-12-06 and 2026-12-12 | 8 MHz | keys 5–14 and all symbols in section 3.6, learned with the client; values in `sundance_profile.json` |
 
@@ -39,7 +39,7 @@ All voltages measured 2026-12-12 with a multimeter against pin 10, spa running.
 |---|---|---|---|---|---|
 | 1, 3 | +5 V | | supply | 4.95 V | measured |
 | 2, 4 | +12 V | | supply | 12.2 V | measured |
-| 5 | KEYS | low | key state, then the previous frame's display data | 2.6–2.7 V (average) | measured |
+| 5 | KEYS | low | key state from the panel (first 16 clocks of a frame) | 2.6–2.7 V (average) | measured |
 | 6 | DATA | high | display data to the panel | 4.52 V (average) | measured |
 | 7 | STB | low | strobe/latch, 84 µs, every 8.03–8.05 ms (≈124 Hz) | ≈0 V | measured |
 | 8 | CLK | high | shift clock, 1 MHz, data valid on the rising edge | 4.89 V (average) | measured |
@@ -60,7 +60,7 @@ flowchart LR
     Panel -- "KEYS, key bits" --> Ctrl
 ```
 
-Directions measured on 2026-12-12 with the panel unplugged and the analyzer on the controller side. CLK, STB and DATA kept running, so they come from the controller. KEYS stayed constantly high (0 transitions in 4 s; pull-up in the controller, plausible), so the panel drives it. Without a panel the controller shows the text " 21A" (meaning open). Capture: `recordings/messung_keys/richtung_panel_ab_20261212-162227.sr`.
+Directions measured on 2026-12-12 with the panel unplugged and the analyzer on the controller side. CLK, STB and DATA kept running, so they come from the controller. KEYS stayed constantly high (0 transitions in 4 s; pull-up in the controller, plausible), so the panel drives it. Without a panel the controller shows the text " 21A" (meaning open). Capture: `recordings/keys/direction_panel_unplugged_20261212-162227.sr`.
 
 ### 2.2 One frame: 96 clocks
 
@@ -79,23 +79,6 @@ flowchart LR
 - The first 16 clocks after the strobe carry the keys (on KEYS). DATA sends `FF FF` meanwhile.
 - After the long pause come 80 clocks of display data (on DATA), MSB first.
 - The next strobe ends the frame and probably latches the display data.
-
-### 2.3 KEYS echoes DATA one frame later
-
-In the 80-bit part, KEYS(frame k+1) = DATA(frame k). This holds in 979 of 980, 1916 of 1917, 2177 of 2178 and 1034 of 1035 frames (measured).
-
-This fits a **96-bit shift-register chain in the panel** (plausible):
-
-```mermaid
-flowchart LR
-    DATA["DATA"] --> Disp["80-bit display<br/>output register<br/>latched by STB"]
-    Disp --> Keys["16-bit keys<br/>input register<br/>loaded by STB"]
-    Keys --> RET["KEYS<br/>serial return"]
-```
-
-On the strobe the keys are loaded in parallel and therefore come out first on KEYS. Then the 80 display bits that DATA sent in the previous frame shift out.
-
-**Exception at the installed bridge (measured 2026-12-19):** with the adapter board in place (analyzer on J3 and the Pico, over 28 000 frames), KEYS in the 80-bit part is **not** a copy of DATA. Instead two patterns alternate: all 80 bits 0, and three single 1-bits at display bits 47, 54 and 57 or 58. The alternation matches the polarity inversion of the display data (plausible). The key bits themselves arrive correctly. Why the earlier captures on the Y cable showed the echo is open. Decoders must therefore not rely on the echo; the bridge firmware does not use it.
 
 ## 3. Display
 
@@ -204,7 +187,7 @@ Learned live with the client (`learnsymbol`, `watchbits`, `wizard`). Notation `b
 Notes:
 
 - **The circulation pump has no LCD symbol and is not visible on the bus** (measured 2026-12-12): starting it with SELECT changes no symbol bit, and the sanitizer was off at the time. The sanitizer is therefore no indirect pump indicator.
-- Jets 1, Jets 2 and Blower each switch **two** bits, while only one change is visible on the panel. A relay is unlikely (display bits go to the panel). Candidates: symbol made of two LCD segments, or symbol plus key LED (open).
+- Jets 1, Jets 2 and Blower each switch **two** bits that always change together (measured); client, decoder and bridge read both, so the on/off state is reliable.
 - Bit 1.3 is on in the clock view (open; perhaps the colon or "START" text).
 - In the Economy menu the steps are shifted (CYCLE shows cycle 1 directly); bits 4.2/4.1 might be the cycle number (open).
 - First attempt (2026-12-12) stored sanitizer as 5.2 + 2.2. That was wrong: the mode had changed at the same moment. Corrected the same day.
@@ -250,19 +233,18 @@ Positions 0–4 and 15 are never used. **Light and Light Mode produce nothing on
 
 ### 4.3 Timing of the key bits (measured, `swap2`, 24 MHz, 1035 frames)
 
-Evaluated with `tools/keys_messung.py analyze` (resolution 42 ns).
+Evaluated with `tools/keys_measure.py analyze` (resolution 42 ns).
 
 | Quantity | Value |
 |---|---|
 | CLK period | ≈1000 ns (high 500–542 ns, low 458–500 ns) |
 | STB rising → first rising CLK | ≈92 µs (84 µs STB + ≈8 µs) |
 | DATA changes | 125–167 ns **after the rising** CLK edge, then stable ≥ 792 ns |
-| KEYS (echo part) changes | 167–375 ns after the rising CLK edge, setup ≥ 625 ns |
 | KEYS key bit (position 13, 139 frames) | high from ≈−790 ns to +250…+290 ns around the sampling edge |
 
-Conclusion: both sides shift on the **rising** edge and the other side samples on the next rising edge. An injected key bit for position n must be present from rising edge n−1 (counted from STB, position 0 = first edge) until shortly after rising edge n. For an OR gate in the KEYS line: high from rising edge n−1, low again ≈200 ns after rising edge n.
+Conclusion: both sides shift on the **rising** edge and the other side samples on the next rising edge. A key bit for position n must be present from rising edge n−1 (counted from STB, position 0 = first edge) until shortly after rising edge n.
 
-This timing is confirmed by the bridge (measured 2026-12-19): with an OR gate in the KEYS line and the bit driven 200 ns after edge n−1 until 240 ns after edge n for 25 frames, the controller accepts Display, Invert, Warmer, Cooler and Mode like real key presses. The next key word must be ready within the ≈7.4 ms pause after the 16 key clocks, because the next strobe follows the last display clock after only 0.2–6 µs.
+The bridge presses keys this way (measured 2026-12-19): an OR gate in the KEYS line, the bit driven 200 ns after edge n−1 until 240 ns after edge n, for 25 frames. The controller accepts such presses like real ones (Display, Invert, Warmer, Cooler and Mode checked). The next key word must be ready within the ≈7.4 ms pause after the 16 key clocks, because the next strobe follows the last display clock after only 0.2–6 µs.
 
 ## 5. Processing
 
@@ -287,13 +269,10 @@ Tools: the sigrok decoder (`decoder/sundance_panel`), the interactive client (`t
 | Topic | State |
 |---|---|
 | cycle_running | log passively until a filter cycle starts |
-| second bit for Jets/Blower | second LCD segment or key LED |
 | dot 2 in clock mode, bit 1.3 | meaning open |
 | byte 5 bits 5 and 6 | constant 1 in both polarities |
 | " 21A" without panel / " 2.1A" at boot | meaning open (version or error message?) |
 | Mini-DIN cable panel → DCU (light) | pinout and signal type open; measure voltage before connecting an analyzer |
 | sigrok decoder | flickering decimal point not handled yet; untested in PulseView |
-| sending | done by the bridge through an OR gate in the KEYS line (section 4.3, [hardware.md](hardware.md)); only key presses, never own display frames |
-| KEYS echo | present in the Y-cable captures, absent at the installed adapter (2.3); cause open |
 
 Injected key presses make the controller switch heater, pumps and ozone generator like real presses. Never bypass the controller's overheat protection. The controller carries mains voltage; work only on the low-voltage panel cable.
