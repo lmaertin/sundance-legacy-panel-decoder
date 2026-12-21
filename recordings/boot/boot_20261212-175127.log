@@ -1,21 +1,21 @@
 17:51:27      0.0s  Start. Log: recordings/boot/boot_20261212-175127.log
-17:51:27      0.0s  Kanaele clk=D7,strobe=D6,data=D5,keys=D4. Markierung: Text + Enter. Ende: Ctrl-C.
-17:51:27      0.0s  Zirkulations-Hinweis ueber Symbole: sanitizer, cycle_running [noch nicht gelernt] (plausibel, nicht gemessen)
-17:51:27      0.1s  BUS AKTIV (Frames kommen)
-17:51:27      0.1s  Anzeige: 30.5C   (roh FF FF F9 FB FF FF C6 92 40 B0)
-17:51:29      2.3s  Taste mode gedrueckt
-17:51:29      2.4s  Byte 2 Bit 2  0 -> 1  -> mode_standard AUS
-17:51:29      2.4s  Byte 5 Bit 2  1 -> 0  -> mode_standard AUS
-17:51:31      3.7s  Taste mode gedrueckt
-17:51:31      3.8s  Byte 2 Bit 2  1 -> 0  -> mode_standard AN
-17:51:31      3.8s  Byte 5 Bit 2  0 -> 1  -> mode_standard AN
-17:51:33      5.7s  Taste mode gedrueckt
-17:51:33      5.8s  Byte 2 Bit 2  0 -> 1  -> mode_standard AUS
-17:51:33      5.8s  Byte 5 Bit 2  1 -> 0  -> mode_standard AUS
-17:51:34      7.3s  Taste mode gedrueckt
-17:51:34      7.4s  Byte 2 Bit 2  1 -> 0  -> mode_standard AN
-17:51:34      7.4s  Byte 5 Bit 2  0 -> 1  -> mode_standard AN
-17:51:36      8.8s  Taste mode gedrueckt
-17:51:36      8.9s  Byte 2 Bit 2  0 -> 1  -> mode_standard AUS
-17:51:36      8.9s  Byte 5 Bit 2  1 -> 0  -> mode_standard AUS
-17:52:39     72.3s  Ende.
+17:51:27      0.0s  Channels clk=D7,strobe=D6,data=D5,keys=D4. Marker: text + Enter. Stop: Ctrl-C.
+17:51:27      0.0s  Circulation hint from symbols: sanitizer, cycle_running [not learned yet] (plausible, not measured)
+17:51:27      0.1s  BUS ACTIVE (frames arriving)
+17:51:27      0.1s  Display: 30.5C   (raw FF FF F9 FB FF FF C6 92 40 B0)
+17:51:29      2.3s  Key mode pressed
+17:51:29      2.4s  byte 2 bit 2  0 -> 1  -> mode_standard OFF
+17:51:29      2.4s  byte 5 bit 2  1 -> 0  -> mode_standard OFF
+17:51:31      3.7s  Key mode pressed
+17:51:31      3.8s  byte 2 bit 2  1 -> 0  -> mode_standard ON
+17:51:31      3.8s  byte 5 bit 2  0 -> 1  -> mode_standard ON
+17:51:33      5.7s  Key mode pressed
+17:51:33      5.8s  byte 2 bit 2  0 -> 1  -> mode_standard OFF
+17:51:33      5.8s  byte 5 bit 2  1 -> 0  -> mode_standard OFF
+17:51:34      7.3s  Key mode pressed
+17:51:34      7.4s  byte 2 bit 2  1 -> 0  -> mode_standard ON
+17:51:34      7.4s  byte 5 bit 2  0 -> 1  -> mode_standard ON
+17:51:36      8.8s  Key mode pressed
+17:51:36      8.9s  byte 2 bit 2  0 -> 1  -> mode_standard OFF
+17:51:36      8.9s  byte 5 bit 2  1 -> 0  -> mode_standard OFF
+17:52:39     72.3s  End.

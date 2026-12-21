@@ -2,7 +2,7 @@
 
 Reads the 96-bit bus between the controller and the control panel of a Sundance 880 spa (models before RS485) and presses panel keys. Everything goes to Home Assistant via MQTT discovery; a web admin panel runs on the device. Jumper JP1 on the adapter decides whether presses reach the controller (G-C = read/write) or the bridge only listens (C-P = read-only).
 
-Status 2026-12-20, version 0.11.2: installed in the spa since 2026-12-19; all functions below measured on the spa unless marked otherwise (details in the changelog). Protocol: `docs/protocol.md`.
+Status 2026-12-20, version 0.11.2: installed in the spa since 2026-12-19; all functions below measured on the spa unless marked otherwise (details in the changelog). Protocol: [docs/protocol.md](../docs/protocol.md); adapter hardware (perfboard and PCB): [docs/hardware.md](../docs/hardware.md). Independent hobby project, not affiliated with Sundance Spas.
 
 ## Features
 
@@ -82,6 +82,8 @@ No automatic rollback and no signature check (see [OTA_PLAN.md](OTA_PLAN.md)); i
 - Home Assistant discovery (entity ids follow the device name, e.g. `climate.sundance_880_spa`): thermostat *Spa* (water/target temperature, heating/idle, presets comfort/eco), select *Heat mode*, number *Set target temperature*, switches jets 1/2 and blower, buttons for all keys, *Read set temp and clock*, *Sync spa clock*, switch *Auto sync spa clock* (config), text *Set spa clock*, sensors and binary sensors for the values above, diagnostics (bus, frames/s, access (JP1), errors, WiFi).
 
 ## Admin panel
+
+![Monitor & Control page](../docs/images/webui.png)
 
 `http://<hostname>.local` (default `http://sundance-bridge.local`), login `admin` / admin password (HTTP basic auth, unencrypted); on the setup access point `http://192.168.4.1` without login.
 

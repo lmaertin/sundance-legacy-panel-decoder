@@ -128,7 +128,7 @@ def capture_with_cues(
                     round(samples_per_second * duration_seconds),
                 )
                 print(
-                    f"\aJETZT: Taste {button} kurz drücken "
+                    f"\aNOW: press {button} briefly "
                     f"({index}/{len(press_times)}).",
                     flush=True,
                 )
@@ -241,8 +241,8 @@ def main() -> int:
     }
     metadata_path.write_text(json.dumps(metadata, indent=2) + "\n")
     print(
-        f"Bereit: {args.button}. Aufnahme startet jetzt für {args.duration:g} "
-        "Sekunden. Bei jedem Signal einmal kurz drücken.",
+        f"Ready: {args.button}. Capture starts now for {args.duration:g} "
+        "seconds. Press briefly once at every beep.",
         flush=True,
     )
     try:
@@ -266,8 +266,8 @@ def main() -> int:
     metadata["sample_count"] = raw_path.stat().st_size
     metadata["status"] = "complete"
     metadata_path.write_text(json.dumps(metadata, indent=2) + "\n")
-    print(f"Aufnahme abgeschlossen: {raw_path}")
-    print(f"Metadaten und Druckzeitpunkte: {metadata_path}")
+    print(f"Capture finished: {raw_path}")
+    print(f"Metadata and press times: {metadata_path}")
     return 0
 
 

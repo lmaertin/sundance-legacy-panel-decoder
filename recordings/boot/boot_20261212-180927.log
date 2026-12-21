@@ -1,44 +1,44 @@
 18:09:27      0.0s  Start. Log: recordings/boot/boot_20261212-180927.log
-18:09:27      0.0s  Kanaele clk=D7,strobe=D6,data=D5,keys=D4. Markierung: Text + Enter. Ende: Ctrl-C.
-18:09:27      0.0s  Zirkulations-Hinweis ueber Symbole: sanitizer, cycle_running [noch nicht gelernt] (plausibel, nicht gemessen)
-18:09:27      0.0s  BUS AKTIV (Frames kommen)
-18:09:27      0.1s  Anzeige: 30.1C   (roh FF FF FB FB FF FF C6 F9 40 B0)
-18:09:31      4.0s  Taste select gedrueckt
-18:09:37     10.0s  Taste warmer gedrueckt
-18:09:37     10.1s  Anzeige: 26.0C   (roh FF FF FB FA FF FF C6 C0 02 A4)
-18:09:37     10.1s  Byte 3 Bit 0  1 -> 0  -> set_temp AN
-18:09:37     10.5s  Taste warmer gedrueckt
-18:09:37     10.6s  Anzeige: 27.0C   (roh FF FF FB FA FF FF C6 C0 58 A4)
-18:09:38     11.0s  Taste warmer gedrueckt
-18:09:38     11.0s  Anzeige: 28.0C   (roh FF FF FB FA FF FF C6 C0 00 A4)
-18:09:38     11.5s  Taste warmer gedrueckt
-18:09:38     11.6s  Anzeige: 29.0C   (roh FF FF FB FA FF FF C6 C0 10 A4)
-18:09:39     12.0s  Taste warmer gedrueckt
-18:09:39     12.1s  Anzeige: 30.0C   (roh FF FF FB FA FF FF C6 C0 40 B0)
-18:09:39     12.7s  Taste warmer gedrueckt
-18:09:40     12.8s  Anzeige: 31.0C   (roh FF FF FB FA FF FF C6 C0 79 B0)
-18:09:40     12.9s  Byte 5 Bit 1  1 -> 0  -> heater AN
-18:09:40     13.0s  Byte 2 Bit 1  1 -> 0  -> sanitizer AN   *** ZIRKULATION? ***
-18:09:45     18.2s  Anzeige: 30.1C   (roh FF FF F9 FB FF FD C6 F9 40 B0)
-18:09:45     18.3s  Byte 3 Bit 0  0 -> 1  -> set_temp AUS
-18:09:51     24.6s  Taste cooler gedrueckt
-18:09:51     24.7s  Anzeige: 31.0C   (roh FF FF F9 FA FF FD C6 C0 79 B0)
-18:09:51     24.7s  Byte 3 Bit 0  1 -> 0  -> set_temp AN
-18:09:52     25.1s  Taste cooler gedrueckt
-18:09:52     25.2s  Anzeige: 30.0C   (roh FF FF F9 FA FF FD C6 C0 40 B0)
-18:09:52     25.5s  Taste cooler gedrueckt
-18:09:52     25.6s  Anzeige: 29.0C   (roh FF FF F9 FA FF FD C6 C0 10 A4)
-18:09:52     25.7s  Byte 5 Bit 1  0 -> 1  -> heater AUS
-18:09:54     27.7s  Taste cooler gedrueckt
-18:09:55     27.8s  Anzeige: 28.0C   (roh FF FF F9 FA FF FF C6 C0 00 A4)
-18:09:55     28.2s  Taste cooler gedrueckt
-18:09:55     28.3s  Anzeige: 27.0C   (roh FF FF F9 FA FF FF C6 C0 58 A4)
-18:09:55     28.6s  Taste cooler gedrueckt
-18:09:55     28.7s  Anzeige: 26.0C   (roh FF FF F9 FA FF FF C6 C0 02 A4)
-18:09:56     28.9s  Taste cooler gedrueckt
-18:09:56     29.2s  Taste cooler gedrueckt
-18:09:57     30.3s  Taste select gedrueckt
-18:09:58     31.1s  Taste select gedrueckt
-18:10:04     37.2s  Anzeige: 30.0C   (roh FF FF F9 FB FF FF C6 C0 40 B0)
-18:10:04     37.2s  Byte 3 Bit 0  0 -> 1  -> set_temp AUS
-18:10:10     43.7s  Ende.
+18:09:27      0.0s  Channels clk=D7,strobe=D6,data=D5,keys=D4. Marker: text + Enter. Stop: Ctrl-C.
+18:09:27      0.0s  Circulation hint from symbols: sanitizer, cycle_running [not learned yet] (plausible, not measured)
+18:09:27      0.0s  BUS ACTIVE (frames arriving)
+18:09:27      0.1s  Display: 30.1C   (raw FF FF FB FB FF FF C6 F9 40 B0)
+18:09:31      4.0s  Key select pressed
+18:09:37     10.0s  Key warmer pressed
+18:09:37     10.1s  Display: 26.0C   (raw FF FF FB FA FF FF C6 C0 02 A4)
+18:09:37     10.1s  byte 3 bit 0  1 -> 0  -> set_temp ON
+18:09:37     10.5s  Key warmer pressed
+18:09:37     10.6s  Display: 27.0C   (raw FF FF FB FA FF FF C6 C0 58 A4)
+18:09:38     11.0s  Key warmer pressed
+18:09:38     11.0s  Display: 28.0C   (raw FF FF FB FA FF FF C6 C0 00 A4)
+18:09:38     11.5s  Key warmer pressed
+18:09:38     11.6s  Display: 29.0C   (raw FF FF FB FA FF FF C6 C0 10 A4)
+18:09:39     12.0s  Key warmer pressed
+18:09:39     12.1s  Display: 30.0C   (raw FF FF FB FA FF FF C6 C0 40 B0)
+18:09:39     12.7s  Key warmer pressed
+18:09:40     12.8s  Display: 31.0C   (raw FF FF FB FA FF FF C6 C0 79 B0)
+18:09:40     12.9s  byte 5 bit 1  1 -> 0  -> heater ON
+18:09:40     13.0s  byte 2 bit 1  1 -> 0  -> sanitizer ON   *** CIRCULATION? ***
+18:09:45     18.2s  Display: 30.1C   (raw FF FF F9 FB FF FD C6 F9 40 B0)
+18:09:45     18.3s  byte 3 bit 0  0 -> 1  -> set_temp OFF
+18:09:51     24.6s  Key cooler pressed
+18:09:51     24.7s  Display: 31.0C   (raw FF FF F9 FA FF FD C6 C0 79 B0)
+18:09:51     24.7s  byte 3 bit 0  1 -> 0  -> set_temp ON
+18:09:52     25.1s  Key cooler pressed
+18:09:52     25.2s  Display: 30.0C   (raw FF FF F9 FA FF FD C6 C0 40 B0)
+18:09:52     25.5s  Key cooler pressed
+18:09:52     25.6s  Display: 29.0C   (raw FF FF F9 FA FF FD C6 C0 10 A4)
+18:09:52     25.7s  byte 5 bit 1  0 -> 1  -> heater OFF
+18:09:54     27.7s  Key cooler pressed
+18:09:55     27.8s  Display: 28.0C   (raw FF FF F9 FA FF FF C6 C0 00 A4)
+18:09:55     28.2s  Key cooler pressed
+18:09:55     28.3s  Display: 27.0C   (raw FF FF F9 FA FF FF C6 C0 58 A4)
+18:09:55     28.6s  Key cooler pressed
+18:09:55     28.7s  Display: 26.0C   (raw FF FF F9 FA FF FF C6 C0 02 A4)
+18:09:56     28.9s  Key cooler pressed
+18:09:56     29.2s  Key cooler pressed
+18:09:57     30.3s  Key select pressed
+18:09:58     31.1s  Key select pressed
+18:10:04     37.2s  Display: 30.0C   (raw FF FF F9 FB FF FF C6 C0 40 B0)
+18:10:04     37.2s  byte 3 bit 0  0 -> 1  -> set_temp OFF
+18:10:10     43.7s  End.

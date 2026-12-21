@@ -4,7 +4,7 @@
 
 namespace bus {
 
-// Pins (docs/hardware_controller.md, section 3.2)
+// Pins (docs/hardware.md, section 1.1)
 constexpr unsigned PIN_DATA = 2;     // 3Y  -> DATA
 constexpr unsigned PIN_KEYS_P = 3;   // 4Y  -> KEYS from the panel
 constexpr unsigned PIN_KEYS_C = 4;   // 5Y  -> KEYS behind the gate (readback check)

@@ -20,7 +20,7 @@ BUTTON_BITS = {
     "warmer": (13, 14),
     "cooler": (11, 12),
 }
-BUTTON_NAMES = {"warmer": "Wärmer", "cooler": "Kälter"}
+BUTTON_NAMES = {"warmer": "Warmer", "cooler": "Cooler"}
 RISING_EDGE = b"\x00\x01"
 D6_STATES = bytes(1 if value & 0x40 else 0 for value in range(256))
 D7_STATES = bytes(1 if value & 0x80 else 0 for value in range(256))
@@ -186,19 +186,19 @@ def run_monitor(args: argparse.Namespace) -> int:
         event_writer.writerow(["timestamp", "button", "matching_frames", "total_frames"])
         event_file.flush()
 
-    print("Sundance-Tastenerkennung bereit:")
-    print("  Wärmer: D4-Rahmenpositionen 13/14")
-    print("  Kälter: D4-Rahmenpositionen 11/12")
+    print("Sundance key detection ready:")
+    print("  Warmer: D4 frame positions 13/14")
+    print("  Cooler: D4 frame positions 11/12")
     print(
-        f"  24 MHz, Kanäle {','.join(channel_names)}, "
-        f"{capture_ms} ms pro Aufnahme, mindestens "
-        f"{args.minimum_frames} passende Rahmen."
+        f"  24 MHz, channels {','.join(channel_names)}, "
+        f"{capture_ms} ms per capture, at least "
+        f"{args.minimum_frames} matching frames."
     )
     print(
-        "Nur beobachtete Kandidatenmuster; noch keine bestätigte Protokolldekodierung. "
-        "Passiver Monitor läuft. Ctrl-C beendet."
+        "Observed candidate patterns only; no confirmed protocol decoding yet. "
+        "Passive monitor running. Ctrl-C quits."
     )
-    print("Zeitstempel          Taste        Treffer/Rahmen", flush=True)
+    print("Timestamp            Key          Hits/frames", flush=True)
 
     active_action: str | None = None
     unmatched_captures = 0
@@ -217,7 +217,7 @@ def run_monitor(args: argparse.Namespace) -> int:
                 return 2
             except subprocess.TimeoutExpired:
                 print(
-                    f"sigrok-cli hat die {capture_ms}-ms-Aufnahme nicht "
+                    f"sigrok-cli did not finish the {capture_ms} ms capture "
                     "rechtzeitig beendet.",
                     file=sys.stderr,
                 )
@@ -225,15 +225,15 @@ def run_monitor(args: argparse.Namespace) -> int:
             if result.returncode != 0:
                 details = result.stderr.decode(errors="replace").strip()
                 print(
-                    f"sigrok-cli endete mit Status {result.returncode}."
+                    f"sigrok-cli exited with status {result.returncode}."
                     + (f"\n{details}" if details else ""),
                     file=sys.stderr,
                 )
                 return 1
             if len(result.stdout) < int(expected_samples * 0.9):
                 print(
-                    f"sigrok-cli lieferte zu wenige Samples: {len(result.stdout)} "
-                    f"statt ungefähr {expected_samples}.",
+                    f"sigrok-cli returned too few samples: {len(result.stdout)} "
+                    f"instead of about {expected_samples}.",
                     file=sys.stderr,
                 )
                 return 1
@@ -268,8 +268,8 @@ def run_monitor(args: argparse.Namespace) -> int:
                 if len(matched) > 1:
                     print(
                         f"{timestamp}  mehrdeutig  "
-                        f"Wärmer={counts['warmer']} Kälter={counts['cooler']} "
-                        f"({len(frames)} Rahmen)",
+                        f"Warmer={counts['warmer']} Cooler={counts['cooler']} "
+                        f"({len(frames)} frames)",
                         flush=True,
                     )
                 if active_action is not None:
@@ -278,7 +278,7 @@ def run_monitor(args: argparse.Namespace) -> int:
                         active_action = None
                         unmatched_captures = 0
     except KeyboardInterrupt:
-        print("\nMonitor wird beendet.")
+        print("\nMonitor stopped.")
         return 0
     finally:
         if event_file is not None:

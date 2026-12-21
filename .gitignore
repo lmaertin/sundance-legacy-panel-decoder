@@ -8,9 +8,6 @@ local/
 docs/fremd/
 *.pdf
 sundance_profile.json.bak
-hardware/kicad/*.kicad_prl
-hardware/kicad/*-backups/
-
-# hardware design: not published yet
-hardware/
-docs/hardware_controller.md
+hardware/**/*.kicad_prl
+hardware/**/*-backups/
+hardware/**/fp-info-cache

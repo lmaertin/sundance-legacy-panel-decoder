@@ -1,6 +1,8 @@
 # Sundance 880 (pre-2016) – control panel protocol
 
-State of the reverse-engineering work, derived from logic-analyzer captures of a Sundance 880 series spa built in 2014. This is not an official protocol; nothing here is confirmed by the manufacturer.
+State of the reverse-engineering work, derived from logic-analyzer captures of a Sundance 880 series spa built in 2014. This is not an official protocol; nothing here is confirmed by the manufacturer. This is a hobby project, not affiliated with Sundance Spas.
+
+**Method:** the bus is not encrypted, and nothing was decrypted or read out of the controller's firmware. Everything below was derived from raw samples: frames were cut at the strobe, and then single panel keys were pressed and single display symbols switched on and off (with key sequences from the owner's manual) while the changing bits were recorded. The interactive client ([client.md](client.md)) does this learning step by step.
 
 **How to read this:** every statement carries a confidence level.
 
@@ -92,6 +94,8 @@ flowchart LR
 ```
 
 On the strobe the keys are loaded in parallel and therefore come out first on KEYS. Then the 80 display bits that DATA sent in the previous frame shift out.
+
+**Exception at the installed bridge (measured 2026-12-19):** with the adapter board in place (analyzer on J3 and the Pico, over 28 000 frames), KEYS in the 80-bit part is **not** a copy of DATA. Instead two patterns alternate: all 80 bits 0, and three single 1-bits at display bits 47, 54 and 57 or 58. The alternation matches the polarity inversion of the display data (plausible). The key bits themselves arrive correctly. Why the earlier captures on the Y cable showed the echo is open. Decoders must therefore not rely on the echo; the bridge firmware does not use it.
 
 ## 3. Display
 
@@ -256,7 +260,9 @@ Evaluated with `tools/keys_messung.py analyze` (resolution 42 ns).
 | KEYS (echo part) changes | 167–375 ns after the rising CLK edge, setup ≥ 625 ns |
 | KEYS key bit (position 13, 139 frames) | high from ≈−790 ns to +250…+290 ns around the sampling edge |
 
-Conclusion (plausible): both sides shift on the **rising** edge and the other side samples on the next rising edge. An injected key bit for position n must be present from rising edge n−1 (counted from STB, position 0 = first edge) until shortly after rising edge n. For an OR gate in the KEYS line: high from rising edge n−1, low again ≈200 ns after rising edge n.
+Conclusion: both sides shift on the **rising** edge and the other side samples on the next rising edge. An injected key bit for position n must be present from rising edge n−1 (counted from STB, position 0 = first edge) until shortly after rising edge n. For an OR gate in the KEYS line: high from rising edge n−1, low again ≈200 ns after rising edge n.
+
+This timing is confirmed by the bridge (measured 2026-12-19): with an OR gate in the KEYS line and the bit driven 200 ns after edge n−1 until 240 ns after edge n for 25 frames, the controller accepts Display, Invert, Warmer, Cooler and Mode like real key presses. The next key word must be ready within the ≈7.4 ms pause after the 16 key clocks, because the next strobe follows the last display clock after only 0.2–6 µs.
 
 ## 5. Processing
 
@@ -274,7 +280,7 @@ flowchart TD
     Ev --> Out
 ```
 
-Tools: the sigrok decoder (`decoder/sundance_panel`), the interactive client (`tools/sundance_client.py`, [client.md](client.md)) and the boot logger (`tools/bootlog.py`). How to repeat every measurement: [reproducing_measurements.md](reproducing_measurements.md).
+Tools: the sigrok decoder (`decoder/sundance_panel`), the interactive client (`tools/sundance_client.py`, [client.md](client.md)), the boot logger (`tools/bootlog.py`) and the bridge firmware (`firmware/sundance_bridge/protocol.cpp`, same decoding in C++, tested against all captures). How to repeat every measurement: [reproducing_measurements.md](reproducing_measurements.md).
 
 ## 6. Open points
 
@@ -287,6 +293,7 @@ Tools: the sigrok decoder (`decoder/sundance_panel`), the interactive client (`t
 | " 21A" without panel / " 2.1A" at boot | meaning open (version or error message?) |
 | Mini-DIN cable panel → DCU (light) | pinout and signal type open; measure voltage before connecting an analyzer |
 | sigrok decoder | flickering decimal point not handled yet; untested in PulseView |
-| sending | not investigated, nothing built; passive listening only |
+| sending | done by the bridge through an OR gate in the KEYS line (section 4.3, [hardware.md](hardware.md)); only key presses, never own display frames |
+| KEYS echo | present in the Y-cable captures, absent at the installed adapter (2.3); cause open |
 
-If frames or key bits are ever injected, the controller switches heater, pumps and ozone generator. Never bypass the controller's overheat protection. The controller carries mains voltage; work only on the low-voltage panel cable.
+Injected key presses make the controller switch heater, pumps and ozone generator like real presses. Never bypass the controller's overheat protection. The controller carries mains voltage; work only on the low-voltage panel cable.

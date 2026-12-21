@@ -1,0 +1,16 @@
+{
+  "status": "measured",
+  "note": "Measured 2026-12-12 at the branch socket of the Y cable (pins counted from the triangle). Logic analyzer at 8 MHz: pin 5 KEYS (driven by the panel, key bit DISPLAY at position 9), 6 DATA, 7 STB, 8 CLK (96 clocks per frame), 10 GND. Multimeter against pin 10, spa running: 1 = 4.95 V, 2 = 12.19 V, 3 = 4.94 V, 4 = 12.20 V, 5 = 2.6-2.7 V, 6 = 4.52 V, 7 = -4 mV, 8 = 4.89 V, 9 = GND. First readings with a probe tip directly on the connector were inconsistent (probe slipped); the valid values are those taken over plugged Dupont wires.",
+  "pins": {
+    "1": "5V",
+    "2": "12V",
+    "3": "5V",
+    "4": "12V",
+    "5": "KEYS",
+    "6": "DATA",
+    "7": "STB",
+    "8": "CLK",
+    "9": "GND",
+    "10": "GND"
+  }
+}

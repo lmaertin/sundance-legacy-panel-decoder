@@ -54,4 +54,4 @@ At 1 MHz the captures are undersampled (fragmented frames). Use at least **8 MHz
 
 - Sundance 780 / 680 boards use a real RS-485 bus (115200 8N1, `7E` framing): [HyperActiveJ/sundance780-jacuzzi-balboa-rs485-tcp](https://github.com/HyperActiveJ/sundance780-jacuzzi-balboa-rs485-tcp), [pete-jorgensen/SundanceHotTub2MQTT](https://github.com/pete-jorgensen/SundanceHotTub2MQTT). Not applicable to the 880 J7 bus.
 - The DCU706B also sends the water temperature on 433 MHz; a decoder exists in rtl_433 ([merbanan/rtl_433#2612](https://github.com/merbanan/rtl_433/issues/2612)).
-- For a permanent installation, a Raspberry Pi Zero W with the logic analyzer can sit in the controller box: [lmaertin/sundance-capture-cockpit](https://github.com/lmaertin/sundance-capture-cockpit).
+- For a permanent installation see the bridge in this repository ([hardware.md](hardware.md), [../firmware/README.md](../firmware/README.md)). An earlier capture setup with a Raspberry Pi Zero W and the logic analyzer: [lmaertin/sundance-capture-cockpit](https://github.com/lmaertin/sundance-capture-cockpit).

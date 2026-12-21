@@ -1,6 +1,6 @@
 # Reproducing the measurements
 
-Step-by-step guide to repeat every measurement in [protocol.md](protocol.md) on your own spa. Everything here is **passive**: nothing is sent to the panel or controller.
+Step-by-step guide to repeat every measurement in [protocol.md](protocol.md) on your own spa. Everything here is **passive**: nothing is sent to the panel or controller. (Pressing keys is done only by the bridge, see [hardware.md](hardware.md).)
 
 > [!WARNING]
 > The spa controller carries mains voltage. Work only on the low-voltage ribbon cable between controller and panel, and only re-plug probes with the spa switched off at the breaker. The ribbon carries **12 V on pins 2 and 4** – a cheap logic analyzer is rated for about 5 V. Never connect the analyzer 1:1 to the ribbon.

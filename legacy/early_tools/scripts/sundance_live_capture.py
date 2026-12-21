@@ -150,13 +150,13 @@ def capture_phase(
     target_state: str,
 ) -> tuple[int, int] | None:
     prompt = (
-        f"\nDurchlauf {trial}/{repeats}: Jet 1 ist AUS. "
-        "Enter startet 1 Sekunde Aufnahme; Jet 1 sofort danach EINSCHALTEN "
-        "(q beendet): "
+        f"\nRun {trial}/{repeats}: Jet 1 is OFF. "
+        "Enter starts a 1 second capture; switch Jet 1 ON right after "
+        "(q quits): "
         if target_state == "on"
-        else f"\nDurchlauf {trial}/{repeats}: Jet 1 jetzt AUSSCHALTEN. "
-        "Enter startet 1 Sekunde Aufnahme; Jet 1 sofort danach ausschalten "
-        "(q beendet): "
+        else f"\nRun {trial}/{repeats}: switch Jet 1 OFF now. "
+        "Enter starts a 1 second capture; switch Jet 1 off right after "
+        "(q quits): "
     )
     if input(prompt).strip().lower() == "q":
         return None
@@ -164,7 +164,7 @@ def capture_phase(
     phase_command = [*command, "--time", "1000"]
     start_sample = raw_file.tell()
     print(
-        f"Starte 1-Sekunden-Aufnahme für Jet 1 {target_state.upper()} ...",
+        f"Starting 1 second capture for Jet 1 {target_state.upper()} ...",
         flush=True,
     )
     try:
@@ -176,25 +176,25 @@ def capture_phase(
         )
     except subprocess.TimeoutExpired as error:
         raise RuntimeError(
-            f"sigrok-cli für Jet 1 {target_state.upper()} wurde nach 15 Sekunden "
-            "abgebrochen."
+            f"sigrok-cli for Jet 1 {target_state.upper()} was stopped after 15 seconds "
+            "and aborted."
         ) from error
     if result.returncode != 0:
         details = result.stderr.decode(errors="replace").strip()
         raise RuntimeError(
-            f"sigrok-cli für Jet 1 {target_state.upper()} endete mit Status "
+            f"sigrok-cli for Jet 1 {target_state.upper()} exited with status "
             f"{result.returncode}."
             + (f"\n{details}" if details else "")
         )
     if not result.stdout:
         raise RuntimeError(
-            f"sigrok-cli hat für Jet 1 {target_state.upper()} keine Samples geliefert."
+            f"sigrok-cli returned no samples for Jet 1 {target_state.upper()}."
         )
     expected_samples = max(1, round(samples_per_second))
     if len(result.stdout) < int(expected_samples * 0.9):
         raise RuntimeError(
-            f"Die Aufnahme für Jet 1 {target_state.upper()} ist zu kurz: "
-            f"{len(result.stdout)} statt ungefähr {expected_samples} Samples."
+            f"The capture for Jet 1 {target_state.upper()} is too short: "
+            f"{len(result.stdout)} instead of about {expected_samples} samples."
         )
 
     raw_file.write(result.stdout)
@@ -202,7 +202,7 @@ def capture_phase(
     end_sample = raw_file.tell()
     duration_ms = (end_sample - start_sample) * 1000 / samples_per_second
     print(
-        f"Aufnahme Jet 1 {target_state.upper()} abgeschlossen: "
+        f"Capture Jet 1 {target_state.upper()} finished: "
         f"{end_sample - start_sample} Samples ({duration_ms:.1f} ms).",
         flush=True,
     )
@@ -219,9 +219,9 @@ def collect_actions(
     if actions is None:
         actions = []
     print(
-        "\nJet-1-Ablauf: Jet 1 muss zuerst AUS sein. "
-        "Pro Durchlauf werden je eine Sekunde beim Einschalten und "
-        "Ausschalten aufgenommen."
+        "\nJet 1 sequence: Jet 1 must be OFF first. "
+        "Each run captures one second when switching on and "
+        "one second when switching off."
     )
     for trial in range(1, repeats + 1):
         on_range = capture_phase(
@@ -274,11 +274,11 @@ def resolve_device_spec(device: str | None) -> str | None:
             check=False,
         )
     except (OSError, subprocess.TimeoutExpired) as error:
-        raise RuntimeError(f"sigrok-Gerätesuche fehlgeschlagen: {error}") from error
+        raise RuntimeError(f"sigrok device scan failed: {error}") from error
     if result.returncode != 0:
         detail = result.stderr.strip()
         raise RuntimeError(
-            "sigrok-cli --scan ist fehlgeschlagen."
+            "sigrok-cli --scan failed."
             + (f"\n{detail}" if detail else "")
         )
 
@@ -293,13 +293,13 @@ def resolve_device_spec(device: str | None) -> str | None:
         return device
     if not matches:
         raise RuntimeError(
-            f"Kein Gerät für Treiber {device!r} gefunden. "
-            "Bitte Logger verbinden und `sigrok-cli --scan` prüfen."
+            f"No device found for driver {device!r}. "
+            "Connect the logger and check `sigrok-cli --scan`."
         )
     if len(matches) > 1:
         raise RuntimeError(
-            f"Mehrere Geräte für {device!r} gefunden: {', '.join(matches)}. "
-            "Bitte die gewünschte vollständige Gerätekennung mit --device angeben."
+            f"Several devices found for {device!r}: {', '.join(matches)}. "
+            "Give the full device id with --device."
         )
     return matches[0]
 
@@ -451,22 +451,22 @@ def print_analysis(actions: list[dict[str, object]], channel_names: list[str]) -
         edge_rates = dict(zip(channel_names, signal["edge_rates_per_second"]))
         match = action["most_similar_action"]
         match_text = (
-            f"; ähnlich zu {match} Versuch {action['most_similar_trial']} "
+            f"; similar to {match} trial {action['most_similar_trial']} "
             f"(Score {action['similarity_score']})"
             if match
-            else "; kein Vergleich mit genügend Flanken"
+            else "; no comparison with enough edges"
         )
         print(
             f"{action['action']} #{action['trial']} "
-            f"({action['observation']}): {signal['transitions']} Flankenwechsel, "
-            f"Flanken/s {edge_rates}, Referenz-Flanken "
-            f"{reference['edges_per_channel']}, Referenz-Ähnlichkeit "
+            f"({action['observation']}): {signal['transitions']} transitions, "
+            f"edges/s {edge_rates}, reference edges "
+            f"{reference['edges_per_channel']}, similarity to reference "
             f"{action['similarity_to_reference']}"
             f"{match_text}"
         )
     print(
-        "Das sind Merkmale des Mitschnitts, keine bestätigte Protokoll- oder "
-        "Bedeutungsdekodierung."
+        "These are features of the capture, not a confirmed protocol or "
+        "meaning decoding."
     )
 
 
@@ -583,15 +583,15 @@ def main() -> int:
         return 2
 
     print(f"Raw samples: {raw_path}")
-    print(f"Jet 1 wird {args.repeats}-mal ein- und ausgeschaltet.")
-    print(f"sigrok-Gerät: {device_spec or 'automatische Erkennung'}")
+    print(f"Jet 1 is switched on and off {args.repeats} times.")
+    print(f"sigrok device: {device_spec or 'auto-detect'}")
 
     actions: list[dict[str, object]] = []
     capture_error: RuntimeError | OSError | None = None
     try:
         collect_actions(raw_file, command, samples_per_second, args.repeats, actions)
     except (KeyboardInterrupt, EOFError):
-        print("\nAufnahme durch Benutzer abgebrochen.")
+        print("\nCapture aborted by user.")
     except (RuntimeError, OSError) as error:
         capture_error = error
         print(f"Aufnahmefehler: {error}", file=sys.stderr)
@@ -601,8 +601,8 @@ def main() -> int:
     sample_count = raw_path.stat().st_size
     if sample_count == 0:
         print(
-            "sigrok-cli hat keine Samples geliefert. Prüfe Logger, Treiber und "
-            "Kanal-Auswahl.",
+            "sigrok-cli returned no samples. Check logger, driver and "
+            "channel selection.",
             file=sys.stderr,
         )
         return 1
@@ -610,7 +610,7 @@ def main() -> int:
     actions = analyze_actions(actions, raw_path, channel_names, samples_per_second)
     write_results(actions, events_path, analysis_path, channel_names)
     print_analysis(actions, channel_names)
-    print(f"Aufnahme beendet: {sample_count} Samples")
+    print(f"Capture finished: {sample_count} samples")
     print(f"Files saved in: {capture_dir}")
     if capture_error is not None:
         return 1

@@ -1,6 +1,6 @@
 # Sundance 880 control panel – reverse engineering
 
-Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the control panel of a Sundance 880 spa (built 2014). Passive listening only, never send anything.
+Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the control panel of a Sundance 880 spa (built 2014), and run a Pico 2 W bridge that reads the bus and presses panel keys (Home Assistant via MQTT). Hobby project, not affiliated with Sundance; nothing was decrypted, everything was learned from raw captures. The analysis tools only listen; only the bridge presses keys (jumper JP1 G-C).
 
 ## Layout
 - `docs/protocol.md` – state of knowledge (with Mermaid), levels measured/plausible/open. Keep it up to date.
@@ -8,6 +8,9 @@ Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the 
 - `docs/wiring.md` – tapping J7; measured pinout plus third-party background (ccutrer/balboa_worldwide_app#97).
 - `docs/client.md` – client documentation; `docs/learning_programs.md` – key sequences per symbol from the owner's manual (manual itself not in the repo).
 - `docs/sunsmart_app.md` – SunSmart Android app analysis (third-party source).
+- `docs/hardware.md` – bridge hardware: circuit, jumpers JP1/JP2, BOM, perfboard build (`hardware/perfboard.py`, 70 × 90 mm, 31 × 26 holes) and PCB Rev 1 (`hardware/kicad_jlc.py`, 84 × 76 mm, M3 pattern 77 × 68 mm, not manufactured yet). No ADC dividers.
+- `firmware/` – bridge firmware (Arduino-Pico core), README, CHANGELOG, host tests `firmware/test/run_tests.sh`.
+- `docs/images/` – PCB renders and web UI screenshots for the README.
 - `decoder/sundance_panel/` – sigrok decoder, tested with sigrok-cli 0.7.2. `SIGROKDECODE_DIR=$PWD/decoder sigrok-cli -i recordings/12-00_8-00.zip -P sundance_panel:clk=D7:strobe=D6:data=D5:keys=D4 -A sundance_panel=text:key`. PulseView untested; flickering decimal point not handled yet.
 - `tools/sundance_client.py` – interactive client (`--live` or `--file X.zip`). Commands: guide, status, watch, watchbits, learnkey, learnsymbol, wizard (parts mode, filtermenu, clock, lock, filter; reads the mode from the bus), keys, symbols, save/load, quit. German aliases anleitung/lernprogramm. Loads/saves `sundance_profile.json`.
 - `tools/bootlog.py` – long-term logger to `recordings/boot/`; `tools/keys_messung.py` – KEYS timing (`analyze`, `timing`) and direction (`direction`).
@@ -38,6 +41,8 @@ CLK D7 (1 MHz, data on rising edge), STB D6 (84 µs, every ≈8.04 ms), DATA D5,
 - cycle_running (log a filter-cycle start with bootlog), meaning of the 2nd bit for Jets/Blower, dot 2 / bit 1.3.
 - Mini-DIN panel → DCU: pinout, signal type; measure the voltage first.
 - Decoder: flickering dot, PulseView test.
+- KEYS echo of DATA: present in Y-cable captures, absent at the installed adapter (cause open).
+- Bridge: LAN (W5500) and JP1 read-only not tested on the device; PCB Rev 1 not manufactured.
 
 ## Rules
-No claims without measurement; keep the levels (measured/plausible/open). Language: English. Don't publish third-party documents (manuals, datasheets, dealer photos). When sending later: heater/pumps/ozone, never bypass the overheat protection, mind mains voltage.
+No claims without measurement; keep the levels (measured/plausible/open). Language: English. Don't publish third-party documents (manuals, datasheets, dealer photos). Pressing keys switches heater/pumps/ozone: never bypass the overheat protection, mind mains voltage.

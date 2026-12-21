@@ -3,11 +3,9 @@
 #pragma once
 
 // ---------------------------------------------------------------- Injection
-// Injection is switched on and off in the admin panel (page "Control"); default off. While off,
-// the Pico only listens: GP7 (INJECT) is held low via GPIO, the injection PIO is not loaded,
-// Home Assistant gets no buttons/switches, commands are answered with "inject_off".
-// Switch it on only after building the adapter with the gate and the jumper on "G-C"
-// (docs/hardware_controller.md, section 6, step 4); test with DISPLAY/INVERT first.
+// Injection is always enabled in the firmware (since 0.3.9). Whether presses reach the controller is
+// decided only by jumper JP1: G-C = read/write, C-P = read-only (the bridge detects it every 5 s).
+// Set JP1 to G-C only after reading works (docs/hardware.md, section 3.1, step 7); test with DISPLAY/INVERT first.
 
 // Limits for the set temperature from Home Assistant (degrees Celsius)
 #define TEMP_MIN 26.0f

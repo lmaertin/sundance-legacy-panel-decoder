@@ -1,201 +1,201 @@
 17:44:38      0.0s  Start. Log: recordings/boot/boot_20261212-174438.log
-17:44:38      0.0s  Kanaele clk=D7,strobe=D6,data=D5,keys=D4. Markierung: Text + Enter. Ende: Ctrl-C.
-17:44:38      0.0s  Zirkulations-Hinweis ueber Symbole: sanitizer, cycle_running [noch nicht gelernt] (plausibel, nicht gemessen)
-17:44:38      0.1s  BUS AKTIV (Frames kommen)
-17:44:38      0.1s  Anzeige: 307C    (roh FF FF F9 FB FF FF C6 D8 C0 B0)
-17:44:51     13.5s  Taste display gedrueckt
-17:44:51     13.5s  Anzeige: 107C    (roh 7F F7 F9 FF FF FF C6 D8 C0 F9)
-17:44:51     13.5s  Anzeige: 10:42   (roh 7F F7 F9 FF FF FF 24 99 C0 F9)
-17:44:51     13.6s  Byte 3 Bit 2  0 -> 1
-17:44:51     13.6s  Byte 0 Bit 7  1 -> 0  -> am AN
-17:44:51     13.6s  Byte 1 Bit 3  1 -> 0
-17:44:57     19.3s  Anzeige: 1042    (roh FF FF F9 FF FF FF A4 99 C0 F9)
-17:44:57     19.3s  Anzeige: 30.7C   (roh FF FF F9 FB FF FF C6 D8 40 B0)
-17:44:57     19.3s  Byte 0 Bit 7  0 -> 1  -> am AUS
-17:44:57     19.3s  Byte 1 Bit 3  0 -> 1
-17:44:57     19.4s  Byte 3 Bit 2  1 -> 0
-17:45:06     28.3s  Byte 2 Bit 1  0 -> 1
-17:45:06     28.5s  Anzeige: ?07C    (roh FF FF FF FF FF FF C6 D8 C0 B8)
-17:45:06     28.5s  Anzeige: ---?    (roh FF FF FF FF FF FF BE BF BF BF)
-17:45:06     28.5s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:06     28.5s  Byte 2 Bit 2  0 -> 1  -> sanitizer AN   *** ZIRKULATION? ***
-17:45:06     28.5s  Byte 3 Bit 2  0 -> 1
-17:45:06     28.7s  Anzeige:  ---    (roh FF FF FF FF FF FF BF BF BF FF)
-17:45:06     28.7s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:06     28.7s  Anzeige:         (roh FF FF FF FF FF FF FF FF FF FF)
-17:45:06     28.7s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:06     28.7s  Anzeige: ---     (roh FF FF FF FF FF DF FF BF BF BF)
-17:45:06     28.7s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:06     28.7s  Anzeige:   --    (roh FF FF FF FF FF FF BF BF FF FF)
-17:45:06     28.7s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:06     28.7s  Anzeige: ---     (roh FF FF FF FF FF DF FF BF BF BF)
-17:45:06     28.7s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:    -    (roh FF FF FF FF FF FF BF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FF FF FF FF FF FF FF FF)
-17:45:07     28.8s  Anzeige: -.-.-.-  (roh FF FF FF FF FF FF BF 3F 3F 3F)
-17:45:07     28.8s  Anzeige: --      (roh FF FF FF FF FF DF FF FF BF BF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:    -    (roh FF FF FF FF FF FF BF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:    -    (roh FF FF FF FF FF FF BF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: -       (roh FF FF FF FF FF DF FF FF FF BF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: ---     (roh FF FF FF FF FF DF FF BF BF BF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:  ---    (roh FF FF FF FF FF FF BF BF BF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:  ---    (roh FF FF FF FF FF FF BF BF BF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FF FF FF FF FF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: ---     (roh FF FF FF FF FF DF FF BF BF BF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: ---     (roh FF FF FF FF FF DF FF BF BF BF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:  ---    (roh FF FF FF FF FF FF BF BF BF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: --      (roh FF FF FF FF FF DF FF FF BF BF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:   --    (roh FF FF FF FF FF FF BF BF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: -       (roh FF FF FF FF FF DF FF FF FF BF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: -. --   (roh FF FF FF FF FF FF BF BF FF 3F)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: -.-.-. .  (roh FF FF FF FF FF FF 7F 3F 3F 3F)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: --_.    (roh FF FF FF FF FF FF BF BF 7E FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FF FF FF 5E FF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FE FF FF DF FF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: ?.?--   (roh FF FF FF FF FF FF BF BF BE 7E)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: _.      (roh FF FF FF FF FF 7E 7E FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: -. . -  (roh FF FF FF FF FF FF BF FF 7F 3F)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: ---     (roh FF FF FF FF FF DF FF BF BF BF)
-17:45:07     28.8s  Anzeige:  . .--  (roh FF FF FF FF FF FF BF BF 7F 7F)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: -.-.-. .  (roh FF FF FF FF FF FF 7F 3F 3F 3F)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige: --_._.  (roh FF FF FF FF FF FF BF BF 7E 7E)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.8s  Anzeige:     .   (roh FF FF FF FF FF 5E 7F FF FF FF)
-17:45:07     28.8s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige: ---_.   (roh FF FF FF FF FF FF BF BF BF 7E)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige: --      (roh FF FF FF FF FF DF FF FF BF BF)
-17:45:07     28.9s  Anzeige:  . .--  (roh FF FF FF FF FF FF BF BF 7F 7F)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige: _       (roh FF FF FF FF FF 5E FE FF FF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FF FF FE FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige:  .---   (roh FF FF FF FF FF FF BF BF BF 7F)
-17:45:07     28.9s  Anzeige: ---     (roh FF FF FF FF FF DF FF BF BF BF)
-17:45:07     28.9s  Anzeige: -.-. .   (roh FF FF FF FF FF FF FF 7F 3F 3F)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FF FF FF FE FE DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: -.-.-. .  (roh FF FF FF FF FF FF 7F 3F 3F 3F)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige: --      (roh FF FF FF FF FF DF FF FF BF BF)
-17:45:07     28.9s  Anzeige: -. . .   (roh FF FF FF FF FF FF FF 7F 7F 3F)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF DF BF BF BF BF)
-17:45:07     28.9s  Anzeige:     .   (roh FF FF FF FE FE 5E 7F FF FF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FF FE FE FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: -       (roh FF FF FF FF FF DF FF FF FF BF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FE FE FE FE FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FE FF FF FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: --      (roh FF FF FF FF FF DF FF FF BF BF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:         (roh FE FE FF FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: -.-. . .  (roh FF FF FF FF FF FF 7F 7F 3F 3F)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige: - ._._.  (roh FF FF FF FF FF FF BF 7F 7E 7E)
-17:45:07     28.9s  Anzeige:         (roh FF FF FF FF FF DF FF FF FF FF)
-17:45:07     28.9s  Anzeige: --      (roh FF FF FF FF FF DF FF FF BF BF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige:  ---    (roh FF FF FF FF FF FF BF BF BF FF)
-17:45:07     28.9s  Anzeige: ----    (roh FF FF FF FF FF FF BF BF BF BF)
-17:45:07     28.9s  Anzeige: ---_.   (roh FF FF FF FF FF FF BF BF BF 7E)
-17:45:07     28.9s  Anzeige: -.-.-.-.  (roh FF FF FF FF FF FF 3F 3F 3F 3F)
-17:45:07     28.9s  Anzeige:    _.   (roh FF FF FF FF FF FF FF FF FF 7E)
-17:45:07     28.9s  Anzeige:  . .-.-.  (roh FF FF FF FF FF FF 3F 3F 7F 7F)
-17:45:07     28.9s  Anzeige: -.-.-.-.  (roh FF FF FF FF FF FF 3F 3F 3F 3F)
-17:45:08     29.9s  BUS STILL (seit 1.0 s keine Frames - Spa aus?)
-17:45:14     36.4s  BUS AKTIV (Frames kommen, nach 7.5 s Stille)
-17:45:14     36.4s  Anzeige:  2.1A   (roh FF FF FF FF FF FF 88 F9 24 FF)
-17:45:16     38.7s  Anzeige: 40.0C   (roh FF FF FB FB FF FF C6 C0 40 99)
-17:45:16     38.7s  Byte 2 Bit 2  1 -> 0  -> sanitizer AUS   *** ZIRKULATION? ***
-17:45:16     38.7s  Byte 3 Bit 2  1 -> 0
-17:45:17     38.9s  Byte 2 Bit 1  1 -> 0
-17:45:17     39.4s  Anzeige: 369C    (roh FF FF F9 FB FF FF C6 90 82 B0)
-17:45:18     40.0s  Anzeige: 33.8C   (roh FF FF F9 FB FF FF C6 80 30 B0)
-17:45:18     40.5s  Anzeige: 307C    (roh FF FF F9 FB FF FF C6 D8 C0 B0)
-17:45:22     44.5s  Taste cooler gedrueckt
-17:45:22     44.7s  Taste cooler gedrueckt
-17:45:23     44.8s  Anzeige: 260C    (roh FF FF F9 FA FF FF C6 C0 82 A4)
-17:45:23     44.8s  Byte 3 Bit 0  1 -> 0  -> set_temp AN
-17:45:23     44.9s  Taste cooler gedrueckt
-17:45:23     45.1s  Taste cooler gedrueckt
-17:45:23     45.3s  Taste cooler gedrueckt
-17:45:23     45.5s  Taste cooler gedrueckt
-17:45:23     45.7s  Taste cooler gedrueckt
-17:45:24     45.9s  Taste cooler gedrueckt
-17:45:24     46.0s  Taste cooler gedrueckt
-17:45:24     46.2s  Taste cooler gedrueckt
-17:45:29     51.6s  Anzeige: 30.7C   (roh FF FF F9 FB FF FF C6 D8 40 B0)
-17:45:29     51.7s  Byte 3 Bit 0  0 -> 1  -> set_temp AUS
-17:45:38     60.2s  Anzeige: 308C    (roh FF FF F9 FB FF FF C6 80 C0 B0)
-17:45:38     60.2s  Anzeige: 30.6C   (roh FF FF F9 FB FF FF C6 82 40 B0)
-17:49:12    274.4s  Anzeige: 30.5C   (roh FF FF F9 FB FF FF C6 92 40 B0)
-17:49:13    275.0s  Anzeige: 30.6C   (roh FF FF F9 FB FF FF C6 82 40 B0)
-17:49:13    275.6s  Anzeige: 30.5C   (roh FF FF F9 FB FF FF C6 92 40 B0)
-17:50:15    337.1s  Taste mode gedrueckt
-17:50:15    337.2s  Byte 2 Bit 2  0 -> 1  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:15    337.2s  Byte 5 Bit 2  1 -> 0  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:26    348.0s  Taste mode gedrueckt
-17:50:26    348.1s  Byte 2 Bit 2  1 -> 0  -> sanitizer AUS   *** ZIRKULATION? ***
-17:50:26    348.1s  Byte 5 Bit 2  0 -> 1  -> sanitizer AUS   *** ZIRKULATION? ***
-17:50:27    349.7s  Taste mode gedrueckt
-17:50:28    349.8s  Byte 2 Bit 2  0 -> 1  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:28    349.8s  Byte 5 Bit 2  1 -> 0  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:28    350.4s  Taste mode gedrueckt
-17:50:28    350.5s  Byte 2 Bit 2  1 -> 0  -> sanitizer AUS   *** ZIRKULATION? ***
-17:50:28    350.5s  Byte 5 Bit 2  0 -> 1  -> sanitizer AUS   *** ZIRKULATION? ***
-17:50:34    356.4s  Taste mode gedrueckt
-17:50:34    356.5s  Byte 2 Bit 2  0 -> 1  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:34    356.5s  Byte 5 Bit 2  1 -> 0  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:36    358.2s  Taste mode gedrueckt
-17:50:36    358.3s  Byte 2 Bit 2  1 -> 0  -> sanitizer AUS   *** ZIRKULATION? ***
-17:50:36    358.3s  Byte 5 Bit 2  0 -> 1  -> sanitizer AUS   *** ZIRKULATION? ***
-17:50:39    361.6s  Taste mode gedrueckt
-17:50:39    361.7s  Byte 2 Bit 2  0 -> 1  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:39    361.7s  Byte 5 Bit 2  1 -> 0  -> sanitizer AN   *** ZIRKULATION? ***
-17:50:42    364.0s  Taste mode gedrueckt
-17:50:42    364.1s  Byte 2 Bit 2  1 -> 0  -> sanitizer AUS   *** ZIRKULATION? ***
-17:50:42    364.1s  Byte 5 Bit 2  0 -> 1  -> sanitizer AUS   *** ZIRKULATION? ***
-17:51:26    408.4s  Ende.
+17:44:38      0.0s  Channels clk=D7,strobe=D6,data=D5,keys=D4. Marker: text + Enter. Stop: Ctrl-C.
+17:44:38      0.0s  Circulation hint from symbols: sanitizer, cycle_running [not learned yet] (plausible, not measured)
+17:44:38      0.1s  BUS ACTIVE (frames arriving)
+17:44:38      0.1s  Display: 307C    (raw FF FF F9 FB FF FF C6 D8 C0 B0)
+17:44:51     13.5s  Key display pressed
+17:44:51     13.5s  Display: 107C    (raw 7F F7 F9 FF FF FF C6 D8 C0 F9)
+17:44:51     13.5s  Display: 10:42   (raw 7F F7 F9 FF FF FF 24 99 C0 F9)
+17:44:51     13.6s  byte 3 bit 2  0 -> 1
+17:44:51     13.6s  byte 0 bit 7  1 -> 0  -> am ON
+17:44:51     13.6s  byte 1 bit 3  1 -> 0
+17:44:57     19.3s  Display: 1042    (raw FF FF F9 FF FF FF A4 99 C0 F9)
+17:44:57     19.3s  Display: 30.7C   (raw FF FF F9 FB FF FF C6 D8 40 B0)
+17:44:57     19.3s  byte 0 bit 7  0 -> 1  -> am OFF
+17:44:57     19.3s  byte 1 bit 3  0 -> 1
+17:44:57     19.4s  byte 3 bit 2  1 -> 0
+17:45:06     28.3s  byte 2 bit 1  0 -> 1
+17:45:06     28.5s  Display: ?07C    (raw FF FF FF FF FF FF C6 D8 C0 B8)
+17:45:06     28.5s  Display: ---?    (raw FF FF FF FF FF FF BE BF BF BF)
+17:45:06     28.5s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:06     28.5s  byte 2 bit 2  0 -> 1  -> sanitizer ON   *** CIRCULATION? ***
+17:45:06     28.5s  byte 3 bit 2  0 -> 1
+17:45:06     28.7s  Display:  ---    (raw FF FF FF FF FF FF BF BF BF FF)
+17:45:06     28.7s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:06     28.7s  Display:         (raw FF FF FF FF FF FF FF FF FF FF)
+17:45:06     28.7s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:06     28.7s  Display: ---     (raw FF FF FF FF FF DF FF BF BF BF)
+17:45:06     28.7s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:06     28.7s  Display:   --    (raw FF FF FF FF FF FF BF BF FF FF)
+17:45:06     28.7s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:06     28.7s  Display: ---     (raw FF FF FF FF FF DF FF BF BF BF)
+17:45:06     28.7s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:    -    (raw FF FF FF FF FF FF BF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FF FF FF FF FF FF FF FF)
+17:45:07     28.8s  Display: -.-.-.-  (raw FF FF FF FF FF FF BF 3F 3F 3F)
+17:45:07     28.8s  Display: --      (raw FF FF FF FF FF DF FF FF BF BF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:    -    (raw FF FF FF FF FF FF BF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:    -    (raw FF FF FF FF FF FF BF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: -       (raw FF FF FF FF FF DF FF FF FF BF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: ---     (raw FF FF FF FF FF DF FF BF BF BF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:  ---    (raw FF FF FF FF FF FF BF BF BF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:  ---    (raw FF FF FF FF FF FF BF BF BF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FF FF FF FF FF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: ---     (raw FF FF FF FF FF DF FF BF BF BF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: ---     (raw FF FF FF FF FF DF FF BF BF BF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:  ---    (raw FF FF FF FF FF FF BF BF BF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: --      (raw FF FF FF FF FF DF FF FF BF BF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:   --    (raw FF FF FF FF FF FF BF BF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: -       (raw FF FF FF FF FF DF FF FF FF BF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: -. --   (raw FF FF FF FF FF FF BF BF FF 3F)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: -.-.-. .  (raw FF FF FF FF FF FF 7F 3F 3F 3F)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: --_.    (raw FF FF FF FF FF FF BF BF 7E FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FF FF FF 5E FF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FE FF FF DF FF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: ?.?--   (raw FF FF FF FF FF FF BF BF BE 7E)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: _.      (raw FF FF FF FF FF 7E 7E FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: -. . -  (raw FF FF FF FF FF FF BF FF 7F 3F)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: ---     (raw FF FF FF FF FF DF FF BF BF BF)
+17:45:07     28.8s  Display:  . .--  (raw FF FF FF FF FF FF BF BF 7F 7F)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: -.-.-. .  (raw FF FF FF FF FF FF 7F 3F 3F 3F)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display: --_._.  (raw FF FF FF FF FF FF BF BF 7E 7E)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.8s  Display:     .   (raw FF FF FF FF FF 5E 7F FF FF FF)
+17:45:07     28.8s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display: ---_.   (raw FF FF FF FF FF FF BF BF BF 7E)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display: --      (raw FF FF FF FF FF DF FF FF BF BF)
+17:45:07     28.9s  Display:  . .--  (raw FF FF FF FF FF FF BF BF 7F 7F)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display: _       (raw FF FF FF FF FF 5E FE FF FF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FF FF FE FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display:  .---   (raw FF FF FF FF FF FF BF BF BF 7F)
+17:45:07     28.9s  Display: ---     (raw FF FF FF FF FF DF FF BF BF BF)
+17:45:07     28.9s  Display: -.-. .   (raw FF FF FF FF FF FF FF 7F 3F 3F)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FF FF FF FE FE DF FF FF FF FF)
+17:45:07     28.9s  Display: -.-.-. .  (raw FF FF FF FF FF FF 7F 3F 3F 3F)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display: --      (raw FF FF FF FF FF DF FF FF BF BF)
+17:45:07     28.9s  Display: -. . .   (raw FF FF FF FF FF FF FF 7F 7F 3F)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF DF BF BF BF BF)
+17:45:07     28.9s  Display:     .   (raw FF FF FF FE FE 5E 7F FF FF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FF FE FE FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: -       (raw FF FF FF FF FF DF FF FF FF BF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FE FE FE FE FF DF FF FF FF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FE FF FF FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: --      (raw FF FF FF FF FF DF FF FF BF BF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:         (raw FE FE FF FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: -.-. . .  (raw FF FF FF FF FF FF 7F 7F 3F 3F)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display: - ._._.  (raw FF FF FF FF FF FF BF 7F 7E 7E)
+17:45:07     28.9s  Display:         (raw FF FF FF FF FF DF FF FF FF FF)
+17:45:07     28.9s  Display: --      (raw FF FF FF FF FF DF FF FF BF BF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display:  ---    (raw FF FF FF FF FF FF BF BF BF FF)
+17:45:07     28.9s  Display: ----    (raw FF FF FF FF FF FF BF BF BF BF)
+17:45:07     28.9s  Display: ---_.   (raw FF FF FF FF FF FF BF BF BF 7E)
+17:45:07     28.9s  Display: -.-.-.-.  (raw FF FF FF FF FF FF 3F 3F 3F 3F)
+17:45:07     28.9s  Display:    _.   (raw FF FF FF FF FF FF FF FF FF 7E)
+17:45:07     28.9s  Display:  . .-.-.  (raw FF FF FF FF FF FF 3F 3F 7F 7F)
+17:45:07     28.9s  Display: -.-.-.-.  (raw FF FF FF FF FF FF 3F 3F 3F 3F)
+17:45:08     29.9s  BUS SILENT (no frames for 1.0 s - spa off?)
+17:45:14     36.4s  BUS ACTIVE (frames arriving, after 7.5 s of silence)
+17:45:14     36.4s  Display:  2.1A   (raw FF FF FF FF FF FF 88 F9 24 FF)
+17:45:16     38.7s  Display: 40.0C   (raw FF FF FB FB FF FF C6 C0 40 99)
+17:45:16     38.7s  byte 2 bit 2  1 -> 0  -> sanitizer OFF   *** CIRCULATION? ***
+17:45:16     38.7s  byte 3 bit 2  1 -> 0
+17:45:17     38.9s  byte 2 bit 1  1 -> 0
+17:45:17     39.4s  Display: 369C    (raw FF FF F9 FB FF FF C6 90 82 B0)
+17:45:18     40.0s  Display: 33.8C   (raw FF FF F9 FB FF FF C6 80 30 B0)
+17:45:18     40.5s  Display: 307C    (raw FF FF F9 FB FF FF C6 D8 C0 B0)
+17:45:22     44.5s  Key cooler pressed
+17:45:22     44.7s  Key cooler pressed
+17:45:23     44.8s  Display: 260C    (raw FF FF F9 FA FF FF C6 C0 82 A4)
+17:45:23     44.8s  byte 3 bit 0  1 -> 0  -> set_temp ON
+17:45:23     44.9s  Key cooler pressed
+17:45:23     45.1s  Key cooler pressed
+17:45:23     45.3s  Key cooler pressed
+17:45:23     45.5s  Key cooler pressed
+17:45:23     45.7s  Key cooler pressed
+17:45:24     45.9s  Key cooler pressed
+17:45:24     46.0s  Key cooler pressed
+17:45:24     46.2s  Key cooler pressed
+17:45:29     51.6s  Display: 30.7C   (raw FF FF F9 FB FF FF C6 D8 40 B0)
+17:45:29     51.7s  byte 3 bit 0  0 -> 1  -> set_temp OFF
+17:45:38     60.2s  Display: 308C    (raw FF FF F9 FB FF FF C6 80 C0 B0)
+17:45:38     60.2s  Display: 30.6C   (raw FF FF F9 FB FF FF C6 82 40 B0)
+17:49:12    274.4s  Display: 30.5C   (raw FF FF F9 FB FF FF C6 92 40 B0)
+17:49:13    275.0s  Display: 30.6C   (raw FF FF F9 FB FF FF C6 82 40 B0)
+17:49:13    275.6s  Display: 30.5C   (raw FF FF F9 FB FF FF C6 92 40 B0)
+17:50:15    337.1s  Key mode pressed
+17:50:15    337.2s  byte 2 bit 2  0 -> 1  -> sanitizer ON   *** CIRCULATION? ***
+17:50:15    337.2s  byte 5 bit 2  1 -> 0  -> sanitizer ON   *** CIRCULATION? ***
+17:50:26    348.0s  Key mode pressed
+17:50:26    348.1s  byte 2 bit 2  1 -> 0  -> sanitizer OFF   *** CIRCULATION? ***
+17:50:26    348.1s  byte 5 bit 2  0 -> 1  -> sanitizer OFF   *** CIRCULATION? ***
+17:50:27    349.7s  Key mode pressed
+17:50:28    349.8s  byte 2 bit 2  0 -> 1  -> sanitizer ON   *** CIRCULATION? ***
+17:50:28    349.8s  byte 5 bit 2  1 -> 0  -> sanitizer ON   *** CIRCULATION? ***
+17:50:28    350.4s  Key mode pressed
+17:50:28    350.5s  byte 2 bit 2  1 -> 0  -> sanitizer OFF   *** CIRCULATION? ***
+17:50:28    350.5s  byte 5 bit 2  0 -> 1  -> sanitizer OFF   *** CIRCULATION? ***
+17:50:34    356.4s  Key mode pressed
+17:50:34    356.5s  byte 2 bit 2  0 -> 1  -> sanitizer ON   *** CIRCULATION? ***
+17:50:34    356.5s  byte 5 bit 2  1 -> 0  -> sanitizer ON   *** CIRCULATION? ***
+17:50:36    358.2s  Key mode pressed
+17:50:36    358.3s  byte 2 bit 2  1 -> 0  -> sanitizer OFF   *** CIRCULATION? ***
+17:50:36    358.3s  byte 5 bit 2  0 -> 1  -> sanitizer OFF   *** CIRCULATION? ***
+17:50:39    361.6s  Key mode pressed
+17:50:39    361.7s  byte 2 bit 2  0 -> 1  -> sanitizer ON   *** CIRCULATION? ***
+17:50:39    361.7s  byte 5 bit 2  1 -> 0  -> sanitizer ON   *** CIRCULATION? ***
+17:50:42    364.0s  Key mode pressed
+17:50:42    364.1s  byte 2 bit 2  1 -> 0  -> sanitizer OFF   *** CIRCULATION? ***
+17:50:42    364.1s  byte 5 bit 2  0 -> 1  -> sanitizer OFF   *** CIRCULATION? ***
+17:51:26    408.4s  End.

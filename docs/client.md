@@ -1,6 +1,6 @@
 # sundance_client.py – interactive client
 
-Interactive command-line client for the Sundance 880 control panel (old 96-bit protocol, before RS485). It **only listens** and never sends anything to the panel or controller.
+Interactive command-line client for the Sundance 880 control panel (old 96-bit protocol, before RS485). It **only listens** and never sends anything to the panel or controller (only the bridge firmware in `firmware/` presses keys).
 
 ## Requirements
 

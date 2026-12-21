@@ -42,7 +42,7 @@ FRAME_BITS = 96
 FRAME_BYTES = FRAME_BITS // 8
 KEY_FIELD_BITS = range(15)
 BUTTON_BITS = {"jet1": 5, "cooler": 11, "warmer": 13}
-BUTTON_NAMES = {"jet1": "Jet 1", "cooler": "Kälter", "warmer": "Wärmer"}
+BUTTON_NAMES = {"jet1": "Jet 1", "cooler": "Cooler", "warmer": "Warmer"}
 DISPLAY_BYTES = range(2, 12)
 RISING_EDGE = b"\x00\x01"
 CHUNK_SIZE = 1 << 20
@@ -237,12 +237,12 @@ def decode_keys(frames: list[Frame], min_frames: int) -> list[Event]:
     for name, bit in watched.items():
         active = [bool(frame.bit(bit)) for frame in frames]
         for start, end in _runs(active, min_frames):
-            label = BUTTON_NAMES.get(name, f"Taste? ({name})")
+            label = BUTTON_NAMES.get(name, f"key? ({name})")
             held_samples = frames[end].start_sample - frames[start].start_sample
             events.append(Event(
                 sample=frames[start].start_sample,
                 kind="key",
-                summary=f"{label} gedrückt",
+                summary=f"{label} pressed",
                 details={
                     "button": name,
                     "bit": bit,
@@ -344,7 +344,7 @@ def calibrate(frames_display: list[Frame], before: float, after: float,
     seg_before = _dominant_segments(frames_display, lo1, hi1)
     seg_after = _dominant_segments(frames_display, lo2, hi2)
     if seg_before is None or seg_after is None:
-        return "Keine Frames in einem der beiden Fenster gefunden."
+        return "No frames found in one of the two windows."
     lines = [
         f"Kalibrierung: {before:.3f}s -> {after:.3f}s",
         f"  vorher:  {seg_before.hex(' ').upper()}",
@@ -367,10 +367,10 @@ def calibrate(frames_display: list[Frame], before: float, after: float,
                     f"{old_bit}->{new_bit}  Segment {direction}"
                 )
     if changes:
-        lines.append("  Geänderte Segmente (active-low: 1->0 = AN):")
+        lines.append("  Changed segments (active low: 1->0 = ON):")
         lines.extend(changes)
     else:
-        lines.append("  Keine Segment-Änderung zwischen den Zeitpunkten.")
+        lines.append("  No segment change between the two times.")
     return "\n".join(lines)
 
 
@@ -383,10 +383,10 @@ def state_at(frames_miso: list[Frame], frames_display: list[Frame], sample: int)
         pressed = [BUTTON_NAMES[name] for name, bit in BUTTON_BITS.items() if frame.bit(bit)]
         other = [f"bit{b}" for b in KEY_FIELD_BITS
                  if b not in set(BUTTON_BITS.values()) and frame.bit(b)]
-        keys = ", ".join(pressed + other) if pressed or other else "keine"
-        lines.append(f"Tasten: {keys}")
+        keys = ", ".join(pressed + other) if pressed or other else "none"
+        lines.append(f"Keys: {keys}")
     else:
-        lines.append("Tasten: unbekannt (kein Frame vor diesem Zeitpunkt)")
+        lines.append("Keys: unknown (no frame before this time)")
     index = bisect.bisect_right([f.start_sample for f in frames_display], sample) - 1
     if index >= 0:
         segments = frames_display[index].data[DISPLAY_BYTES.start : DISPLAY_BYTES.stop]
@@ -501,7 +501,7 @@ def main() -> int:
     if sample_offset is None:
         sample_offset = max(1, round(samplerate / 2_000_000))
 
-    print(f"Kanäle: {','.join(channel_names)}; Samplerate: {samplerate / 1e6:g} MHz; "
+    print(f"Channels: {','.join(channel_names)}; sample rate: {samplerate / 1e6:g} MHz; "
           f"Sample-Offset: {sample_offset}", file=sys.stderr)
 
     sync_edges = find_rising_edges(samples, positions["D6"])
@@ -529,14 +529,14 @@ def main() -> int:
         print(calibrate(frames_display, before, after, samplerate, args.settle))
     elif args.at is not None:
         sample = int(args.at * samplerate)
-        print(f"Zustand bei {args.at:.3f} s:")
+        print(f"State at {args.at:.3f} s:")
         print(state_at(frames_miso, frames_display, sample))
     else:
         for event in events:
             print(f"[{event.sample / samplerate:9.3f} s] {event.kind:8s} {event.summary}")
-        print(f"\n{len(frames_miso)} Frames dekodiert "
-              f"({skipped_miso} unvollständig übersprungen), "
-              f"{len(events)} Ereignisse.", file=sys.stderr)
+        print(f"\n{len(frames_miso)} frames decoded "
+              f"({skipped_miso} incomplete skipped), "
+              f"{len(events)} events.", file=sys.stderr)
 
     if args.json:
         payload = {

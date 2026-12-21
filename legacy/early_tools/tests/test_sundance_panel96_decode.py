@@ -152,7 +152,7 @@ class Panel96DecodeTests(unittest.TestCase):
         sr = 24_000_000
         frames = [Frame(int(i * 0.008 * sr), base) for i in range(200)]
         out = calibrate(frames, before=0.1, after=0.9, samplerate=sr, settle_s=0.5)
-        self.assertIn("Keine Segment-Änderung", out)
+        self.assertIn("No segment change", out)
 
 
 if __name__ == "__main__":

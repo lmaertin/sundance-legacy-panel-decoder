@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<!-- Template for hardware/perfboard.html; filled in by perfboard.py (@@SVG@@, @@WIRES@@, @@PARTS@@, @@EXTRA@@, @@ORDER@@, @@KEY@@). Do not edit perfboard.html by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundance bridge – perfboard build checklist</title>
+<style>
+  :root { --bg: #fafafa; --fg: #222; --muted: #777; --line: #ddd; --accent: #1a73e8; --ok: #2e7d32; --warn: #b00020; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--bg);
+         display: grid; grid-template-columns: 1fr 400px; height: 100vh; }
+  #board { overflow: auto; background: #fff; border-right: 1px solid var(--line); }
+  #board svg { display: block; transform-origin: 0 0; }
+  #side { display: flex; flex-direction: column; min-height: 0; }
+  #tabs { display: flex; border-bottom: 1px solid var(--line); }
+  #tabs button { flex: 1; border: 0; border-radius: 0; padding: 10px 4px; background: #f0f0f0; font-weight: 600; }
+  #tabs button.on { background: #fff; color: var(--accent); box-shadow: inset 0 -3px var(--accent); }
+  #head { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .bar { height: 8px; background: #e5e5e5; border-radius: 4px; overflow: hidden; margin: 6px 0 8px; }
+  .bar > div { height: 100%; background: var(--ok); width: 0; transition: width .2s; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  button, select { font: inherit; padding: 4px 8px; border: 1px solid #bbb; border-radius: 5px; background: #fff; cursor: pointer; }
+  button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .list { overflow: auto; flex: 1; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 4px 6px; border-bottom: 1px solid #eee; vertical-align: top; font-size: 13px; text-align: left; }
+  th { position: sticky; top: 0; background: #f7f7f7; font-weight: 600; }
+  tr.item { cursor: pointer; }
+  tr.item:hover td, tr.hl td { background: #fff4c2; }
+  tr.done td { color: #9a9a9a; }
+  tr.sel td { background: #ffe082 !important; }
+  tr.sel td.nr { box-shadow: inset 4px 0 #f9a825; }
+  g.wire.sel polyline:not(.hit) { stroke-width: 5; stroke-opacity: 1; }
+  g.wire.sel { opacity: 1 !important; }
+  rect.part.sel { fill: rgba(255, 214, 0, .35); stroke: #f9a825; stroke-width: 3; }
+  tr.done td.txt { text-decoration: line-through; }
+  td.nr { font-weight: 600; text-align: right; width: 34px; }
+  td.chk { width: 22px; }
+  td.num { text-align: right; white-space: nowrap; }
+  .sw { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .art { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .miss { color: var(--warn); font-weight: 600; }
+  .lan { display: inline-block; font-size: 11px; padding: 0 4px; border: 1px solid #6d4c41; color: #6d4c41; border-radius: 3px; }
+  a { color: var(--accent); }
+  .pane { display: none; flex-direction: column; min-height: 0; flex: 1; }
+  .pane.on { display: flex; }
+  /* wires */
+  g.wire { cursor: pointer; }
+  g.wire .hit { stroke: transparent; stroke-width: 12; fill: none; pointer-events: stroke; }
+  g.wire:hover polyline:not(.hit), g.wire.hl polyline:not(.hit) { stroke-width: 5; stroke-opacity: 1; }
+  g.wire.done { opacity: .13; }
+  body.hide-done g.wire.done { display: none; }
+  body.hide-done tr.done { display: none; }
+  g.wire.dim { opacity: .06; }
+  /* all wires hidden: faint, not clickable; the wire under the mouse in the list stays strong */
+  body.hide-all g.wire:not(.hl) { opacity: .15; pointer-events: none; }
+  body.hide-all g.wire:not(.hl) .hit { pointer-events: none; }
+  body.hide-all g.wire.hl { opacity: 1; display: inline; }
+  /* parts mode: wires faint, parts clickable */
+  body.mode-parts g.wire { opacity: .15; pointer-events: none; }
+  body.mode-parts g.wire .hit { pointer-events: none; }
+  rect.part { fill: transparent; stroke: none; pointer-events: none; }
+  body.mode-parts rect.part { pointer-events: all; cursor: pointer; }
+  body.mode-parts rect.part:hover, rect.part.hl { fill: rgba(255, 214, 0, .35); stroke: #f9a825; stroke-width: 2; }
+  rect.part.done { fill: rgba(46, 125, 50, .28); stroke: var(--ok); stroke-width: 2; }
+  text.partok { font-size: 16px; font-weight: 700; fill: var(--ok); pointer-events: none; }
+  .ep { fill: none; stroke: #ff1744; stroke-width: 2.5; pointer-events: none; }
+  /* mirror: solder side view, text stays readable */
+  body.mirror #board svg { transform-origin: 50% 0; transform: scaleX(-1); }
+  body.mirror #board svg text { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }
+  /* guide (wire by wire) */
+  #bGuide { background: var(--ok); color: #fff; border-color: var(--ok); font-weight: 700; padding: 7px 14px; }
+  #guide { display: none; }
+  body.guide { grid-template-columns: 1fr; }
+  body.guide #side { display: none; }
+  body.guide #board { padding-bottom: 230px; }
+  body.guide #guide { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff;
+    border-top: 4px solid var(--gc, #888); box-shadow: 0 -4px 18px rgba(0,0,0,.15); padding: 12px 18px 14px; gap: 18px;
+    align-items: stretch; flex-wrap: wrap; }
+  #gInfo { flex: 1 1 420px; min-width: 0; }
+  #gStep { font-size: 15px; color: var(--muted); }
+  #gStep b { color: var(--fg); }
+  #gNet { display: inline-block; padding: 1px 10px; border-radius: 12px; color: #fff; font-weight: 700; margin-left: 6px; }
+  #gFromTo { font-size: 30px; font-weight: 700; line-height: 1.2; margin: 4px 0 2px; }
+  #gFromTo .hole { background: #fff59d; border-radius: 6px; padding: 0 6px; }
+  #gFromTo .arrow { color: var(--muted); font-weight: 400; margin: 0 10px; }
+  #gFromTo .pin { font-size: 17px; color: var(--muted); font-weight: 600; }
+  #gVia { font-size: 15px; color: var(--muted); }
+  #gState { font-size: 15px; font-weight: 700; color: var(--ok); }
+  #gBtns { display: grid; grid-template-columns: 110px 130px 1fr; grid-template-rows: 1fr auto; gap: 8px; flex: 1 1 460px; }
+  #gBtns button { font-size: 18px; border-radius: 10px; padding: 10px; }
+  #gNext { grid-row: 1; grid-column: 3; background: var(--ok); color: #fff; border-color: var(--ok); font-size: 26px !important; font-weight: 800; min-height: 96px; }
+  #gNext.undo { background: #fff; color: var(--warn); border-color: var(--warn); }
+  #gKeys { grid-column: 1 / 4; font-size: 13px; color: var(--muted); text-align: right; }
+  #gKeys kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 12px ui-monospace, Menlo, monospace; color: var(--fg); }
+  body.guide g.wire { opacity: .12; pointer-events: none; display: inline; }
+  body.guide g.wire.done { opacity: .05; }
+  body.guide g.wire.cur { opacity: 1 !important; display: inline !important; }
+  body.guide g.wire.cur polyline:not(.hit) { stroke-width: 6; stroke-opacity: 1; }
+  .ep.big { stroke-width: 4; animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { stroke-opacity: .25; } }
+  text.eplabel { font-size: 15px; font-weight: 800; fill: #d50000; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+  @media print { body { display: block; height: auto; } #side { display: none; } }
+</style>
+</head>
+<body>
+<div id="board">@@SVG@@</div>
+<div id="guide">
+  <div id="gInfo">
+    <div id="gStep"></div>
+    <div id="gFromTo"></div>
+    <div id="gVia"></div>
+    <div id="gState"></div>
+  </div>
+  <div id="gBtns">
+    <button id="gPrev" title="previous wire">◀ Back</button>
+    <button id="gSkip" title="this wire later">Later ▶</button>
+    <button id="gNext"></button>
+    <div id="gKeys"><kbd>Space</kbd>/<kbd>Enter</kbd> soldered &amp; next · <kbd>→</kbd> later · <kbd>←</kbd> back ·
+      <kbd>S</kbd> mirror · <kbd>+</kbd>/<kbd>−</kbd> zoom · <kbd>Esc</kbd> exit
+      &nbsp;<button id="gMirror">Solder side</button> <button id="gExit">Exit</button></div>
+  </div>
+</div>
+<div id="side">
+  <div id="tabs">
+    <button data-tab="parts">Parts</button>
+    <button data-tab="wires">Wires</button>
+    <button data-tab="order">Order</button>
+  </div>
+  <div id="head">
+    <div id="progress"></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="row">
+      <button id="bHide">Hide done</button>
+      <button id="bHideAll">Hide all wires</button>
+      <button id="bMirror">Solder side (mirrored)</button>
+      <button id="bGuide">▶ Guided soldering</button>
+    </div>
+    <div class="row">
+      <label id="netbox">Net <select id="net"><option value="">all</option></select></label>
+      <label><input type="checkbox" id="lan"> with LAN (U4, PS2, C5)</label>
+      <button id="bZoomOut">−</button><button id="bZoomIn">+</button>
+      <button id="bReset">Reset</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div class="pane" id="pane-parts"><div class="list"><table><tbody id="prows"></tbody></table></div></div>
+  <div class="pane" id="pane-wires"><div class="list"><table><tbody id="wrows"></tbody></table></div></div>
+  <div class="pane" id="pane-order"><div class="list">
+    <table><thead><tr><th>Order no.</th><th>Article</th><th class="num">Qty</th><th class="num">Price</th></tr></thead>
+    <tbody id="orows"></tbody></table>
+    <p class="hint" style="padding:0 8px">reichelt order numbers as an example; prices as of 2026-12-17, without shipping,
+      including the LAN option. Pin header: 3 + 2 pins from one 1×40 strip.</p>
+  </div></div>
+</div>
+<script>
+const WIRES = @@WIRES@@;
+const PARTS = @@PARTS@@;
+const EXTRA = @@EXTRA@@;
+const ORDER = @@ORDER@@;
+const KEY = "@@KEY@@";
+// storage: localStorage, otherwise (e.g. file:// blocked in some browsers) only for this session
+const store = (() => {
+  try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return localStorage; }
+  catch (e) { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, volatile: true }; }
+})();
+const svg = document.querySelector('#board svg');
+const ns = 'http://www.w3.org/2000/svg';
+let doneW = new Set(JSON.parse(store.getItem(KEY) || '[]'));
+let doneP = new Set(JSON.parse(store.getItem(KEY + '_parts') || '[]'));
+let zoom = parseFloat(store.getItem(KEY + '_zoom') || '1');
+let tab = store.getItem(KEY + '_tab') || 'parts';
+const save = () => { store.setItem(KEY, JSON.stringify([...doneW])); store.setItem(KEY + '_parts', JSON.stringify([...doneP])); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const artLink = it => it.url ? `<a href="${it.url}" target="_blank" rel="noopener" class="art">${esc(it.art)}</a>` : `<span class="art">${esc(it.art)}</span>`;
+
+// ---------- SVG layers
+const partLayer = document.createElementNS(ns, 'g');
+const epLayer = document.createElementNS(ns, 'g');
+svg.appendChild(partLayer); svg.appendChild(epLayer);
+
+// ---------- wires
+document.querySelectorAll('g.wire').forEach(g => {
+  const hit = g.querySelector('polyline').cloneNode();
+  hit.setAttribute('class', 'hit');
+  g.insertBefore(hit, g.firstChild);
+  g.addEventListener('click', () => { toggleW(+g.dataset.nr); select('w', +g.dataset.nr); });
+  g.addEventListener('mouseenter', () => hlWire(+g.dataset.nr, true));
+  g.addEventListener('mouseleave', () => hlWire(+g.dataset.nr, false));
+});
+const wrows = document.getElementById('wrows');
+WIRES.forEach(w => {
+  const tr = document.createElement('tr');
+  tr.id = 'wr' + w.nr; tr.className = 'item';
+  tr.innerHTML = `<td class="chk"><input type="checkbox"></td><td class="nr">${w.nr}</td>` +
+    `<td class="txt"><span class="sw" style="background:${w.col}"></span>${esc(w.net)}<br>` +
+    `${esc(w.a)} ${w.pa} → ${esc(w.b)} ${w.pb}<div class="sub">${esc(w.via)} · ${w.len} mm</div></td>`;
+  tr.addEventListener('click', e => { toggleW(w.nr); select('w', w.nr, true); e.preventDefault(); });
+  tr.addEventListener('mouseenter', () => hlWire(w.nr, true, true));
+  tr.addEventListener('mouseleave', () => hlWire(w.nr, false));
+  wrows.appendChild(tr);
+});
+const sel = document.getElementById('net');
+[...new Set(WIRES.map(w => w.net))].sort().forEach(n => { const o = document.createElement('option'); o.value = o.textContent = n; sel.appendChild(o); });
+sel.addEventListener('change', render);
+
+function ring(x, y, r) {
+  const c = document.createElementNS(ns, 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); c.setAttribute('class', 'ep');
+  epLayer.appendChild(c);
+}
+function hlWire(nr, on, fromList) {
+  const g = document.getElementById('w' + nr);
+  g.classList.toggle('hl', on);
+  document.getElementById('wr' + nr).classList.toggle('hl', on);
+  epLayer.innerHTML = '';
+  if (!on) return;
+  for (const p of [g.dataset.pa, g.dataset.pb]) { const [x, y] = p.split(',').map(Number); ring(x, y, 9); }
+  if (fromList) g.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+// selection: last clicked element, marked in the plan and the list; the list scrolls to it
+function select(kind, id, fromList) {
+  document.querySelectorAll('.sel').forEach(e => e.classList.remove('sel'));
+  const t = kind === 'w' ? 'wires' : 'parts';
+  if (tab !== t) { tab = t; store.setItem(KEY + '_tab', tab); render(); }
+  const el = document.getElementById(kind === 'w' ? 'w' + id : 'p_' + id);
+  const tr = document.getElementById(kind === 'w' ? 'wr' + id : 'pr_' + id);
+  el.classList.add('sel'); tr.classList.add('sel');
+  if (kind === 'w' && sel.value && sel.value !== WIRES.find(w => w.nr === id).net) { sel.value = ''; render(); }
+  if (fromList) el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  else tr.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function toggleW(nr) { doneW.has(nr) ? doneW.delete(nr) : doneW.add(nr); save(); render(); }
+
+// ---------- parts
+const prows = document.getElementById('prows');
+PARTS.forEach(p => {
+  const [x, y, w, h] = p.bbox;
+  const r = document.createElementNS(ns, 'rect');
+  r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h);
+  r.setAttribute('rx', 4); r.setAttribute('class', 'part'); r.id = 'p_' + p.ref;
+  r.addEventListener('click', () => { toggleP(p.ref); select('p', p.ref); });
+  r.addEventListener('mouseenter', () => hlPart(p.ref, true));
+  r.addEventListener('mouseleave', () => hlPart(p.ref, false));
+  partLayer.appendChild(r);
+  const t = document.createElementNS(ns, 'text');
+  t.setAttribute('x', x + w - 4); t.setAttribute('y', y + 15); t.setAttribute('text-anchor', 'end');
+  t.setAttribute('class', 'partok'); t.id = 'pt_' + p.ref; t.textContent = '✓';
+  partLayer.appendChild(t);
+
+  const tr = document.createElement('tr');
+  tr.id = 'pr_' + p.ref; tr.className = 'item';
+  const items = p.items.map(it => `${it.qty > 1 ? it.qty + ' × ' : ''}${artLink(it)} ${esc(it.name)}` +
+    (it.note ? ` <span class="sub">(${esc(it.note)})</span>` : '')).join('<br>');
+  tr.innerHTML = `<td class="chk"><input type="checkbox"></td><td class="nr">${p.ref}</td>` +
+    `<td><div class="txt">${esc(p.desc)} ${p.lan ? '<span class="lan">LAN only</span>' : ''}</div>` +
+    `<div class="sub">${items}</div><div class="sub">Position: ${p.loc}</div></td>`;
+  tr.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
+  tr.addEventListener('click', e => { toggleP(p.ref); select('p', p.ref, true); e.preventDefault(); });
+  tr.addEventListener('mouseenter', () => hlPart(p.ref, true, true));
+  tr.addEventListener('mouseleave', () => hlPart(p.ref, false));
+  prows.appendChild(tr);
+});
+// accessories (not on the board)
+const head = document.createElement('tr');
+head.innerHTML = '<th colspan="3">Also needed (not on the board)</th>';
+prows.appendChild(head);
+EXTRA.forEach(it => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td></td><td></td><td>${it.qty} × ${artLink(it)} ${esc(it.name)} <span class="sub">(${esc(it.note)})</span></td>`;
+  prows.appendChild(tr);
+});
+
+function hlPart(ref, on, fromList) {
+  const r = document.getElementById('p_' + ref);
+  r.classList.toggle('hl', on);
+  document.getElementById('pr_' + ref).classList.toggle('hl', on);
+  if (on && fromList) r.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function toggleP(ref) { doneP.has(ref) ? doneP.delete(ref) : doneP.add(ref); save(); render(); }
+
+// ---------- order list
+const orows = document.getElementById('orows');
+let total = 0;
+ORDER.forEach(o => {
+  const tr = document.createElement('tr');
+  if (o.price != null) total += o.price * o.need;
+  tr.innerHTML = `<td>${artLink(o)}</td><td>${esc(o.name)}</td>` +
+    `<td class="num">${o.need}</td>` +
+    `<td class="num">${o.price != null ? o.price.toFixed(2) + ' €' : '–'}</td>`;
+  orows.appendChild(tr);
+});
+const tf = document.createElement('tr');
+tf.innerHTML = `<td colspan="3"><b>Total of the listed prices (without shipping)</b></td><td class="num"><b>${total.toFixed(2)} €</b></td>`;
+orows.appendChild(tf);
+
+// ---------- display
+function render() {
+  const lan = document.getElementById('lan').checked;
+  document.body.classList.toggle('mode-parts', tab === 'parts');
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + tab));
+  document.getElementById('netbox').style.display = tab === 'wires' ? '' : 'none';
+  document.getElementById('bHideAll').style.display = tab === 'wires' ? '' : 'none';
+
+  const f = sel.value;
+  let left = 0;
+  WIRES.forEach(w => {
+    const isDone = doneW.has(w.nr);
+    const g = document.getElementById('w' + w.nr), tr = document.getElementById('wr' + w.nr);
+    g.classList.toggle('done', isDone);
+    g.classList.toggle('dim', !!f && w.net !== f);
+    tr.classList.toggle('done', isDone);
+    tr.style.display = (f && w.net !== f) ? 'none' : '';
+    tr.querySelector('input').checked = isDone;
+    if (!isDone) left += w.len;
+  });
+  let pTot = 0, pDone = 0;
+  PARTS.forEach(p => {
+    const used = lan || !p.lan, isDone = doneP.has(p.ref);
+    const tr = document.getElementById('pr_' + p.ref);
+    tr.style.display = used ? '' : 'none';
+    tr.classList.toggle('done', isDone);
+    tr.querySelector('input').checked = isDone;
+    document.getElementById('p_' + p.ref).classList.toggle('done', isDone && used);
+    document.getElementById('pt_' + p.ref).style.display = isDone && used ? '' : 'none';
+    if (used) { pTot++; if (isDone) pDone++; }
+  });
+  const pr = document.getElementById('progress'), bar = document.getElementById('prog'), hint = document.getElementById('hint');
+  if (tab === 'wires') {
+    pr.innerHTML = `<b>${doneW.size}</b> of <b>${WIRES.length}</b> wires soldered · ${left} mm of wire left`;
+    bar.style.width = (100 * doneW.size / WIRES.length) + '%';
+    hint.textContent = 'Click a wire in the plan or a row = soldered (again = undo). Red rings = end points. ' +
+      'With "Hide all wires" the wires are faint; the one whose row is under the mouse is shown strong.';
+  } else if (tab === 'parts') {
+    pr.innerHTML = `<b>${pDone}</b> of <b>${pTot}</b> parts soldered`;
+    bar.style.width = (100 * pDone / Math.max(1, pTot)) + '%';
+    hint.textContent = 'Click a part in the plan or a row = soldered (again = undo). Wires are faint here. ' +
+      'Order numbers link to the reichelt page.';
+  } else {
+    pr.innerHTML = `${ORDER.length} order lines`;
+    bar.style.width = '0%';
+    hint.textContent = '';
+  }
+  if (store.volatile) hint.insertAdjacentHTML('beforeend',
+    ' <b style="color:#b00">This browser allows no storage here: progress is lost when the page is closed.</b>');
+  svg.style.width = (svg.viewBox.baseVal.width * zoom) + 'px';
+  svg.style.height = (svg.viewBox.baseVal.height * zoom) + 'px';
+}
+
+function flag(id, cls, stateKey) {
+  const b = document.getElementById(id);
+  const set = v => { document.body.classList.toggle(cls, v); b.classList.toggle('on', v); store.setItem(KEY + stateKey, v ? '1' : ''); };
+  set(!!store.getItem(KEY + stateKey));
+  b.addEventListener('click', () => set(!document.body.classList.contains(cls)));
+}
+flag('bHide', 'hide-done', '_hide');
+flag('bMirror', 'mirror', '_mirror');
+flag('bHideAll', 'hide-all', '_hideall');
+const lanBox = document.getElementById('lan');
+lanBox.checked = store.getItem(KEY + '_lan') !== '';   // default: with LAN
+lanBox.addEventListener('change', () => { store.setItem(KEY + '_lan', lanBox.checked ? '1' : ''); render(); });
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.tab; store.setItem(KEY + '_tab', tab); render();
+}));
+document.getElementById('bZoomIn').onclick = () => { zoom = Math.min(4, zoom * 1.25); store.setItem(KEY + '_zoom', zoom); render(); };
+document.getElementById('bZoomOut').onclick = () => { zoom = Math.max(0.4, zoom / 1.25); store.setItem(KEY + '_zoom', zoom); render(); };
+document.getElementById('bReset').onclick = () => {
+  const what = tab === 'parts' ? 'parts' : 'wires';
+  if (tab === 'order') return;
+  if (confirm(`Mark all ${what} as not soldered again?`)) { (tab === 'parts' ? doneP : doneW).clear(); save(); render(); }
+};
+// ---------- guide: wire by wire
+// Order as in the wire list; finished wires are skipped. "Soldered – next" marks the wire and jumps
+// to the next open one. Large enough to use while soldering, everything also works with the keyboard.
+let gCur = null;
+const gIdx = nr => WIRES.findIndex(w => w.nr === nr);
+function nextOpen(fromIdx, dir) {   // next open wire after fromIdx (exclusive), wrapping around
+  for (let k = 1; k <= WIRES.length; k++) {
+    const i = ((fromIdx + dir * k) % WIRES.length + WIRES.length) % WIRES.length;
+    if (!doneW.has(WIRES[i].nr)) return WIRES[i].nr;
+  }
+  return null;
+}
+function label(x, y, text) {
+  const t = document.createElementNS(ns, 'text');
+  t.setAttribute('x', x + 14); t.setAttribute('y', y - 12); t.setAttribute('class', 'eplabel'); t.textContent = text;
+  epLayer.appendChild(t);
+}
+function centerOn(g) {
+  const b = g.getBBox(), board = document.getElementById('board');
+  const W = svg.viewBox.baseVal.width;
+  let cx = (b.x + b.width / 2) * zoom;
+  if (document.body.classList.contains('mirror')) cx = (W - b.x - b.width / 2) * zoom;
+  const cy = (b.y + b.height / 2) * zoom;
+  const visH = board.clientHeight - 230;
+  board.scrollTo({ left: cx - board.clientWidth / 2, top: cy - visH / 2, behavior: 'smooth' });
+}
+function showGuide() {
+  document.querySelectorAll('g.wire.cur').forEach(g => g.classList.remove('cur'));
+  epLayer.innerHTML = '';
+  const bar = document.getElementById('guide');
+  const step = document.getElementById('gStep'), ft = document.getElementById('gFromTo');
+  const via = document.getElementById('gVia'), st = document.getElementById('gState'), nx = document.getElementById('gNext');
+  if (gCur === null) {
+    bar.style.setProperty('--gc', 'var(--ok)');
+    step.innerHTML = `<b>${doneW.size}</b> of <b>${WIRES.length}</b> wires soldered`;
+    ft.textContent = 'Done – all wires are soldered.';
+    via.textContent = 'Continue with the test steps in perfboard.md (continuity, no shorts).';
+    st.textContent = ''; nx.textContent = 'Exit'; nx.className = '';
+    return;
+  }
+  const w = WIRES[gIdx(gCur)], g = document.getElementById('w' + w.nr), isDone = doneW.has(w.nr);
+  g.classList.add('cur');
+  bar.style.setProperty('--gc', w.col);
+  const open = WIRES.length - doneW.size;
+  step.innerHTML = `Wire <b>${w.nr}</b> · <b>${open}</b> of ${WIRES.length} still open` +
+    `<span id="gNet" style="background:${w.col}">${esc(w.net)}</span>`;
+  ft.innerHTML = `<span class="hole">${esc(w.pa)}</span> <span class="pin">${esc(w.a)}</span>` +
+    `<span class="arrow">→</span><span class="hole">${esc(w.pb)}</span> <span class="pin">${esc(w.b)}</span>`;
+  via.textContent = (w.via === 'straight' ? 'straight' : 'Path: ' + w.via) + ` · wire about ${w.len} mm`;
+  st.textContent = isDone ? '✓ already soldered' : '';
+  nx.textContent = isDone ? 'Mark as open' : '✓ Soldered – next';
+  nx.className = isDone ? 'undo' : '';
+  const pts = [g.dataset.pa, g.dataset.pb].map(p => p.split(',').map(Number));
+  pts.forEach(([x, y], k) => {
+    ring(x, y, 13); epLayer.lastChild.classList.add('big');
+    label(x, y, k ? w.pb : w.pa);
+  });
+  centerOn(g);
+  document.getElementById('wr' + w.nr).scrollIntoView({ block: 'nearest' });
+}
+function startGuide() {
+  document.body.classList.add('guide');
+  if (gCur === null || doneW.has(gCur)) gCur = nextOpen(-1, 1);
+  render(); showGuide();
+}
+function stopGuide() {
+  document.body.classList.remove('guide');
+  document.querySelectorAll('g.wire.cur').forEach(g => g.classList.remove('cur'));
+  epLayer.innerHTML = '';
+  render();
+}
+function gDone() {
+  if (gCur === null) return stopGuide();
+  if (doneW.has(gCur)) { doneW.delete(gCur); save(); render(); showGuide(); return; }   // undo
+  doneW.add(gCur); save(); render();
+  gCur = nextOpen(gIdx(gCur), 1);
+  showGuide();
+}
+function gSkip() { if (gCur !== null) { const n = nextOpen(gIdx(gCur), 1); if (n !== null) gCur = n; showGuide(); } }
+function gPrev() {   // previous wire in the list, even if already soldered (for checking)
+  const i = gCur === null ? WIRES.length : gIdx(gCur);
+  gCur = WIRES[(i - 1 + WIRES.length) % WIRES.length].nr; showGuide();
+}
+document.getElementById('bGuide').onclick = startGuide;
+document.getElementById('gNext').onclick = gDone;
+document.getElementById('gSkip').onclick = gSkip;
+document.getElementById('gPrev').onclick = gPrev;
+document.getElementById('gExit').onclick = stopGuide;
+document.getElementById('gMirror').onclick = () => { document.getElementById('bMirror').click(); showGuide(); };
+document.addEventListener('keydown', e => {
+  if (!document.body.classList.contains('guide') || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const k = e.key;
+  if (k === ' ' || k === 'Enter') gDone();
+  else if (k === 'ArrowRight') gSkip();
+  else if (k === 'ArrowLeft') gPrev();
+  else if (k === 'Escape') stopGuide();
+  else if (k === 's' || k === 'S') { document.getElementById('bMirror').click(); showGuide(); }
+  else if (k === '+') { document.getElementById('bZoomIn').click(); showGuide(); }
+  else if (k === '-') { document.getElementById('bZoomOut').click(); showGuide(); }
+  else return;
+  e.preventDefault();
+});
+render();
+</script>
+</body>
+</html>
