@@ -226,7 +226,7 @@ class Profile:
         self.symbols = d.get('symbols', d.get('bits', {}))      # 'bits' = old profiles
 
 # ---------------------------------------------------------------- known names
-# Names and hints from sundance-capture-cockpit (capture_webui/static/app.js) and the owner's manual.
+# Names and hints from the owner's manual.
 # Deliberately NO positions/bits copied: those only come from measurement (learnkey/learnsymbol).
 # Format: name -> (label, hint)
 KNOWN_KEYS = {

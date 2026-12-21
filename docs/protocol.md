@@ -12,7 +12,7 @@ State of the reverse-engineering work, derived from logic-analyzer captures of a
 | **plausible** | consistent with all data, but not proven |
 | **open** | candidate only, or not investigated yet |
 
-The panel reference image ([panel_reference.png](panel_reference.png)) comes from the annotation UI of [sundance-capture-cockpit](https://github.com/lmaertin/sundance-capture-cockpit).
+Panel keys and LCD symbols: [panel_reference.png](panel_reference.png).
 
 ## 1. Data basis
 
