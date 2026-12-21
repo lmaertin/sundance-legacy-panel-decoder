@@ -84,39 +84,51 @@ The firmware detects the JP1 position by itself every 5 s and shows *Read/write*
 
 ## 2. Bill of materials
 
-Through-hole parts only. The reichelt order numbers are examples (checked 2026-12-06/17); any equivalent part works.
+Through-hole parts only. **Purchase links are only given for the German distributor reichelt**; any equivalent part from another shop works. Links, prices (incl. 19 % VAT, without shipping) and availability checked on 2026-12-21.
 
-| Ref | Qty | Part | reichelt no. |
+| Ref | Qty | Part | reichelt | Price |
+|---|---|---|---|---|
+| U3 | 1 | Raspberry Pi Pico 2 WH (Pico 2 W with headers) | [RASP PI PICO 2WH](https://www.reichelt.de/de/de/shop/produkt/-398576) | 8.80 € |
+| U1 | 1 | CD4050B hex buffer, DIP-16 | [MOS 4050](https://www.reichelt.de/de/de/shop/produkt/-12609) | 0.67 € |
+| U1 | 1 | IC socket 16 pins, turned | [GS 16P](https://www.reichelt.de/de/de/shop/produkt/-8209) | 0.25 € |
+| U2 | 1 | 74HCT32 quad OR, DIP-14 | [74HCT 32](https://www.reichelt.de/de/de/shop/produkt/-3369) | 0.92 € |
+| U2 | 1 | IC socket 14 pins, turned | [GS 14P](https://www.reichelt.de/de/de/shop/produkt/-8207) | 0.25 € |
+| PS1 | 1 | DC/DC converter R-78E5.0-0.5 (12 V → 5 V), SIP-3 | [R-78E50-05](https://www.reichelt.de/de/de/shop/produkt/-159161) | 3.35 € |
+| F1 | 1 | polyfuse, radial, 0.2 A hold, ≥ 30 V (Littelfuse RXEF020) | [LITT RXEF020](https://www.reichelt.de/de/de/shop/produkt/-242419) | 0.30 € |
+| D1 | 1 | Schottky diode 1N5817, DO-41 | [1N 5817](https://www.reichelt.de/de/de/shop/produkt/-41848) | 0.05 € |
+| R1–R6 | 6 | resistor 100 Ω, 0207, 1 % | [METALL 100](https://www.reichelt.de/de/de/shop/produkt/-11457) | 6 × 0.09 € |
+| R7 | 1 | resistor 10 kΩ, 0207, 1 % | [METALL 10,0K](https://www.reichelt.de/de/de/shop/produkt/-11449) | 0.07 € |
+| R8 | 1 | resistor 1 kΩ, 0207, 1 % | [METALL 1,00K](https://www.reichelt.de/de/de/shop/produkt/-11403) | 0.08 € |
+| C1–C2 | 2 | ceramic capacitor 100 nF, 2.5 mm pitch | [Z5U-2,5 100N](https://www.reichelt.de/de/de/shop/produkt/-22977) | 2 × 0.05 € |
+| C3–C4 | 2 | electrolytic capacitor 10 µF / 35 V, radial, 2.0 mm pitch | [RAD 10/35](https://www.reichelt.de/de/de/shop/produkt/-23716) | 2 × 0.06 € |
+| J1–J2 | 2 | box header 2×5, 2.54 mm, straight | [WSL 10G](https://www.reichelt.de/de/de/shop/produkt/-22816) | 2 × 0.14 € |
+| JP1–JP2 | 1 | pin header 1×40 (break off 1×3 and 1×2) | [ECON SL40G1](https://www.reichelt.de/de/de/shop/produkt/-404316) | 0.75 € |
+| JP1–JP2 | 2 | jumper, 2.54 mm | [JUMPER 2,54 SW](https://www.reichelt.de/de/de/shop/produkt/-9017) | 2 × 0.02 € |
+
+Sum: 16.57 € (without board). Cables spa ↔ J1 and J2 ↔ panel:
+
+| Qty | Part | reichelt | Price |
 |---|---|---|---|
-| U3 | 1 | Raspberry Pi Pico 2 WH (Pico 2 W with headers) | RASP PI PICO 2WH |
-| – | 2 | female header 1×20, 2.54 mm (Pico socket; optional, the Pico can also be soldered in) | SPL 20 |
-| U1 | 1 | CD4050B hex buffer, DIP-16, with socket | MOS 4050, GS 16P |
-| U2 | 1 | 74HCT32 quad OR, DIP-14, with socket | 74HCT 32, GS 14P |
-| PS1 | 1 | DC/DC converter R-78E5.0-0.5 (12 V → 5 V), SIP-3 | R-78E50-05 |
-| F1 | 1 | polyfuse, radial, 0.2 A hold, ≥ 30 V (e.g. Littelfuse RXEF020) | LITT RXEF020 |
-| D1 | 1 | Schottky diode 1N5817, DO-41 | 1N 5817 |
-| C1, C2 | 2 | ceramic capacitor 100 nF, 2.5 mm pitch | Z5U-2,5 100N |
-| C3, C4 | 2 | electrolytic capacitor 10 µF / 35 V, radial | RAD 10/35 |
-| R1–R6 | 6 | resistor 100 Ω, 0207 | METALL 100 |
-| R7 | 1 | resistor 10 kΩ, 0207 | METALL 10,0K |
-| R8 | 1 | resistor 1 kΩ, 0207 | METALL 1,00K |
-| J1, J2, J3 | 3 | box header 2×5, straight | WSL 10G |
-| JP1, JP2 | 1 + 2 | pin header 1×40 (break off 1×3 and 1×2), 2 jumpers | ECON SL40G1, JUMPER 2,54 SW |
-| – | 4 | IDC socket 2×5 with strain relief (J7 ↔ J1 cable, spare) | PFL 10 |
-| – | 1 | ribbon cable, 10 wires | AWG 28-10G 3M |
+| 4 | IDC socket 2×5 with strain relief (2 cables, 2 sockets each) | [PFL 10](https://www.reichelt.de/de/de/shop/produkt/-14571) | 4 × 0.10 € |
+| 1 | ribbon cable AWG 28, 10 wires, 3 m | [AWG 28-10G 3M](https://www.reichelt.de/de/de/shop/produkt/-47637) | 3.59 € |
 
-**LAN option** (otherwise leave these parts out; the firmware then uses Wi-Fi):
+**Options**
 
-| Ref | Qty | Part | reichelt no. |
-|---|---|---|---|
-| U4 | 1 | W5500 SPI Ethernet module (Joy-IT SBC-USR-ES1 / USR-ES1) | DEBO SPI RJ45 |
-| – | 1 | female header 1×20, cut into 2 × 1×6 (module socket) | SPL 20 |
-| PS2 | 1 | DC/DC converter R-78E3.3-0.5 (12 V → 3.3 V) | R-78E33-05 |
-| C5 | 1 | electrolytic capacitor 10 µF / 35 V | RAD 10/35 |
+| Option | Ref | Qty | Part | reichelt | Price |
+|---|---|---|---|---|---|
+| Pico socketed | U3 | 2 | female header 1×20, 2.54 mm, straight | [BL 1X20G 2,54](https://www.reichelt.de/de/de/shop/produkt/-6072) | 2 × 0.99 € |
+| LAN | U4 | 1 | W5500 SPI Ethernet module (Joy-IT SBC-USR-ES1 / USR-ES1) | [DEBO SPI RJ45](https://www.reichelt.de/de/de/shop/produkt/-305766) | 12.30 € |
+| LAN | PS2 | 1 | DC/DC converter R-78E3.3-0.5 (12 V → 3.3 V) | [R-78E33-05](https://www.reichelt.de/de/de/shop/produkt/-177267) | 3.55 € |
+| LAN | C5 | 1 | electrolytic capacitor 10 µF / 35 V | [RAD 10/35](https://www.reichelt.de/de/de/shop/produkt/-23716) | 0.06 € |
+| LAN socketed | U4 | 1 | female header 1×20, cut into 2 × 1×6 | [BL 1X20G 2,54](https://www.reichelt.de/de/de/shop/produkt/-6072) | 0.99 € |
+| Analyzer port | J3 | 1 | box header 2×5, 2.54 mm, straight | [WSL 10G](https://www.reichelt.de/de/de/shop/produkt/-22816) | 0.14 € |
+| Enclosure | – | 1 | Hammond 1554F, ABS, IP65, 120 × 90 × 60.5 mm, grey | [1554FGY](https://www.reichelt.de/de/de/shop/produkt/-293389) | 14.00 € |
 
-The module needs up to about 200 mA at 3.3 V (reichelt specification), more than the Pico's 3.3 V output should deliver, hence the separate regulator PS2. The W5500 module pinout is taken from its datasheet; **LAN mode has not been tested on the device yet** (open).
+Availability at reichelt on 2026-12-21: everything in stock except WSL 10G (from 2027-02-08), DEBO SPI RJ45 (from 2026-12-22) and BL 1X20G 2,54 (from 2026-12-21); RAD 10/35 limited stock.
 
-**Board and enclosure:** the PCB from section 4, or a double-sided perfboard 70 × 90 mm (31 × 26 holes) for section 3. Enclosures that fit the PCB: Hammond **1554F** (1554FGY, ABS, IP65, 120 × 90 × 60.5 mm; reichelt 1554FGY) or Gainta **G212** (115 × 90 × 55 mm). Both have M3 brass inserts on a 77 × 68 mm pattern. You also need two or three cable glands (M16) for the ribbon cables and, with LAN, the patch cable.
+Without LAN, leave U4, PS2 and C5 out; the firmware then uses Wi-Fi. The module needs up to about 200 mA at 3.3 V (reichelt specification), more than the Pico's 3.3 V output should deliver, hence the separate regulator PS2. The W5500 module pinout is taken from its datasheet; **LAN mode has not been tested on the device yet** (open).
+
+**Board and enclosure:** the PCB from section 4 (made from the Gerber files, e.g. at JLCPCB), or a double-sided perfboard 70 × 90 mm (31 × 26 holes) for section 3. Enclosures that fit the PCB: Hammond **1554F** (above) or Gainta **G212** (115 × 90 × 55 mm). Both have M3 brass inserts on a 77 × 68 mm pattern. You also need two or three cable glands (M16) for the ribbon cables and, with LAN, the patch cable.
 
 ## 3. Perfboard build
 
