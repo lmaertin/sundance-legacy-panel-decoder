@@ -11,7 +11,15 @@ This project took many experiments at the spa and a fair amount of AI budget. If
 >
 > **No encryption was broken and no firmware was read out.** The bus is not encrypted. The protocol was worked out from raw logic-analyzer data of our own spa: we pressed each panel key and made each display symbol appear and disappear, then looked at which bits changed (see [How the protocol was found](#how-the-protocol-was-found)).
 >
-> Tested on one Sundance 880 spa built in 2014. Use at your own risk: a spa controller carries mains voltage, and modifying it may void your warranty.
+> Tested on one spa only (see [Compatible spas](#compatible-spas)). Use at your own risk: a spa controller carries mains voltage, and modifying it may void your warranty.
+
+## Compatible spas
+
+| Spa | Year | State |
+|---|---|---|
+| Sundance Series 880 **Cameo** | 2014 | tested: protocol, bridge in daily use |
+
+Other Sundance 880 series models from before the RS485 panels (about 2016) probably use the same panel bus (plausible, not tested). If you try it on another model, please open an issue with model and year.
 
 ## Status (2026-12-21)
 

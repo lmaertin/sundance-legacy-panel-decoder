@@ -1,6 +1,6 @@
 # Sundance 880 control panel – reverse engineering
 
-Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the control panel of a Sundance 880 spa (built 2014), and run a Pico 2 W bridge that reads the bus and presses panel keys (Home Assistant via MQTT). Hobby project, not affiliated with Sundance; nothing was decrypted, everything was learned from raw captures. The analysis tools only listen; only the bridge presses keys (jumper JP1 G-C).
+Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the control panel of a Sundance Series 880 Cameo (built 2014), and run a Pico 2 W bridge that reads the bus and presses panel keys (Home Assistant via MQTT). Hobby project, not affiliated with Sundance; nothing was decrypted, everything was learned from raw captures. The analysis tools only listen; only the bridge presses keys (jumper JP1 G-C).
 
 ## Layout
 - `docs/protocol.md` – state of knowledge (with Mermaid), levels measured/plausible/open. Keep it up to date.

@@ -1,6 +1,6 @@
 # Sundance 880 (pre-2016) – control panel protocol
 
-State of the reverse-engineering work, derived from logic-analyzer captures of a Sundance 880 series spa built in 2014. This is not an official protocol; nothing here is confirmed by the manufacturer. This is a hobby project, not affiliated with Sundance Spas.
+State of the reverse-engineering work, derived from logic-analyzer captures of a Sundance Series 880 Cameo built in 2014. This is not an official protocol; nothing here is confirmed by the manufacturer. This is a hobby project, not affiliated with Sundance Spas.
 
 **Method:** the bus is not encrypted, and nothing was decrypted or read out of the controller's firmware. Everything below was derived from raw samples: frames were cut at the strobe, and then single panel keys were pressed and single display symbols switched on and off (with key sequences from the owner's manual) while the changing bits were recorded. The interactive client ([client.md](client.md)) does this learning step by step.
 
