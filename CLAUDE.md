@@ -43,4 +43,4 @@ CLK D7 (1 MHz, data on rising edge), STB D6 (84 µs, every ≈8.04 ms), DATA D5,
 - Bridge: LAN (W5500) not tested on the device (planned with Pico 2 without Wi-Fi support); PCB Rev 1 not manufactured.
 
 ## Rules
-No claims without measurement; keep the levels (measured/plausible/open). Language: English. Don't publish third-party documents (manuals, datasheets, dealer photos). Pressing keys switches heater/pumps/ozone: never bypass the overheat protection, mind mains voltage.
+No claims without measurement; keep the levels (measured/plausible/open). Language: English. Don't publish other third-party documents (manuals, datasheets, dealer photos); exception, by the owner's decision: the SunSmart installation guide in docs/third_party/ (no longer available from Sundance). Never add app/cloud protocol details of SunSmart (history was rewritten 2026-12-21 to remove them). Pressing keys switches heater/pumps/ozone: never bypass the overheat protection, mind mains voltage.

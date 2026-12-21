@@ -6,7 +6,7 @@ Reference: discussion in [ccutrer/balboa_worldwide_app#97 "Support for Sundance 
 
 - Panel: Sundance Spas control panel LCD, P/N **6600-882** (880 series, 2 pumps, 2012 model).
 - The panel plugs into connector **J7** on the spa controller board with a **2×5 (10-pin) ribbon cable**. This is the 96-bit bus described in [protocol.md](protocol.md).
-- The second cable from the panel, a **mini-DIN**, goes to the LED controller (DCU, Rosstech DCU706B). It carries only the light commands. The SunSmart installation guide (6530-516 Rev A) also shows J7 as the connection to the spa controller and the mini-DIN as the LED link.
+- The second cable from the panel, a **mini-DIN**, goes to the LED controller (DCU, Rosstech DCU706B). It carries only the light commands. The [SunSmart installation guide (6530-516 Rev A)](third_party/sundance_sunsmart_installation_guide_6530-516_RevA.pdf) also shows J7 as the connection to the spa controller and the mini-DIN as the LED link.
 - This is **not** RS-485: there is no `7E … 7E` UART framing, but a clocked, latch-delimited shift-register bus. An RS-485/RS-422 adapter only shows noise; a logic analyzer is needed (see the comparison with the Sundance 780 in the issue).
 
 ## Tapping the cable

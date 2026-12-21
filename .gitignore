@@ -11,3 +11,4 @@ sundance_profile.json.bak
 hardware/**/*.kicad_prl
 hardware/**/*-backups/
 hardware/**/fp-info-cache
+!docs/third_party/*.pdf

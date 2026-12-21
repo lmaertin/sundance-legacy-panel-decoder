@@ -4,7 +4,7 @@ Sundance offered the **SunSmart** Wi-Fi module with a smartphone app for these s
 
 An earlier version of this page described the communication between the app, the vendor cloud and the module in detail. That part was removed: it is not needed for this project (the bridge works on the panel bus and talks to Home Assistant locally), and publishing details of a vendor's app may be legally sensitive. What remains are the findings that matter for the panel bus.
 
-Confidence of everything below: **third-party source** (SunSmart app and installation guide 6530-516), not measured on our bus, unless marked otherwise.
+Confidence of everything below: **third-party source** (SunSmart app and [installation guide 6530-516](third_party/sundance_sunsmart_installation_guide_6530-516_RevA.pdf)), not measured on our bus, unless marked otherwise.
 
 ## Where the module was connected
 
