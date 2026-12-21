@@ -7,7 +7,7 @@ Goal: decode the old (pre-RS485) 96-bit protocol between the controller and the 
 - `docs/reproducing_measurements.md` – how to repeat every measurement (wiring, voltages, direction, keys, symbols, boot log, timing).
 - `docs/wiring.md` – tapping J7; measured pinout plus third-party background (ccutrer/balboa_worldwide_app#97).
 - `docs/client.md` – client documentation; `docs/learning_programs.md` – key sequences per symbol from the owner's manual (manual itself not in the repo).
-- `docs/sunsmart_app.md` – SunSmart Android app analysis (third-party source).
+- `docs/sunsmart_app.md` – discontinued SunSmart module: connection, app features, mapping to keys. App↔cloud/module protocol details were removed on purpose (not needed, legally sensitive); do not add them back.
 - `docs/hardware.md` – bridge hardware: circuit, jumpers JP1/JP2, BOM, perfboard build (`hardware/perfboard.py`, 70 × 90 mm, 31 × 26 holes) and PCB Rev 1 (`hardware/kicad_jlc.py`, 84 × 76 mm, M3 pattern 77 × 68 mm, not manufactured yet). No ADC dividers.
 - `firmware/` – bridge firmware (Arduino-Pico core), README, CHANGELOG, host tests `firmware/test/run_tests.sh`.
 - `docs/images/` – PCB renders and web UI screenshots for the README.

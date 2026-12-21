@@ -83,7 +83,7 @@ A Raspberry Pi Pico 2 W on an adapter board between the spa controller and the p
 | [docs/reproducing_measurements.md](docs/reproducing_measurements.md) | **how to repeat every measurement** on your own spa |
 | [docs/client.md](docs/client.md) | interactive client, guided learning program, boot logger |
 | [docs/learning_programs.md](docs/learning_programs.md) | key sequences per LCD symbol (from the owner's manual) |
-| [docs/sunsmart_app.md](docs/sunsmart_app.md) | what the SunSmart Wi-Fi app reveals (third-party source) |
+| [docs/sunsmart_app.md](docs/sunsmart_app.md) | the discontinued SunSmart Wi-Fi module: where it was connected, what the app offered, mapping to panel keys |
 | [decoder/sundance_panel/README.md](decoder/sundance_panel/README.md) | sigrok / PulseView protocol decoder |
 
 ## First steps with a logic analyzer
