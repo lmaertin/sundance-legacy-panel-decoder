@@ -2,6 +2,8 @@
 
 Reverse engineering of the control-panel bus of legacy Sundance spas (880 series, before the [RS485 panels](https://github.com/ccutrer/balboa_worldwide_app/blob/main/doc/protocol.md) of about 2016), plus a small bridge that connects such a spa to Home Assistant. A Raspberry Pi Pico 2 W on an adapter board reads the panel's display and keys from the bus and can press panel keys. It reports to Home Assistant via MQTT and has its own web interface.
 
+**Why this exists:** Sundance offered the **SunSmart** Wi-Fi module and app for these spas. The SunSmart module is no longer available, so these spas can only be operated at their panel. This bridge replaces it: built from standard parts, connected locally to Home Assistant, no cloud. What the old SunSmart app reveals about the module: [docs/sunsmart_app.md](docs/sunsmart_app.md).
+
 This project took many experiments at the spa and a fair amount of AI budget. If it helps you, a coffee is welcome – but never expected.
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/lmaertin)
@@ -28,7 +30,7 @@ Other Sundance 880 series models from before the RS485 panels (about 2016) proba
 | Bus: 4 signals on the 10-pin ribbon, 96-bit frames, ≈124 Hz | measured |
 | Pinout of controller connector J7 incl. voltages, signal directions | measured |
 | 7-segment digits, polarity inversion, rotated display, clock mode | measured |
-| All 10 keys on this bus (Light/Light Mode use a separate cable) | measured |
+| All 10 keys on this bus (Light/Light Mode use a separate cable, see below) | measured |
 | 16 LCD symbols (heater, pumps, blower, lock, AM/PM, filter-cycle menu, filter, sanitizer, Standard mode, °C …) | measured |
 | "filter cycle running" symbol | open |
 | Circulation pump | no symbol, not visible on the bus |
@@ -66,6 +68,9 @@ A Raspberry Pi Pico 2 W on an adapter board between the spa controller and the p
 | PCB Rev 1 (KiCad render) | Perfboard build (KiCad model) |
 |---|---|
 | ![PCB Rev 1](docs/images/pcb_top.png) | ![Perfboard build](docs/images/perfboard_angled.png) |
+
+> [!NOTE]
+> **Lights are not supported.** The LED lights are driven by a separate LED controller (DCU), connected to the panel with its own mini-DIN cable, not over the panel bus. The current hardware and software do not control the lights, and this is not planned at the moment. Community extensions are always welcome – I am happy to help.
 
 ## Documentation
 
